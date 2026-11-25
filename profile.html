@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="profile">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">My Profile</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Profile</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="profile-cover"></div>
+        <div class="card-body">
+          <div class="d-flex flex-wrap align-items-start gap-3">
+            <span class="avatar avatar-xl profile-avatar">AK</span>
+            <div class="flex-grow-1">
+              <h2 class="h4 mb-1">Arjun Kumar</h2>
+              <div class="text-muted"><span class="badge badge-soft-primary me-2">Admin</span> Noida, India</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-light" data-copy data-copy-message="Profile link copied"><i class="bi bi-share"></i> Share</button>
+              <button class="btn btn-primary" onclick="bootstrap.Tab.getOrCreateInstance('#edit-tab-btn').show()"><i class="bi bi-pencil"></i> Edit Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">About</h2></div>
+            <div class="card-body">
+              <p class="text-muted">Store administrator. Looks after operations, team access and weekly reports.</p>
+              <ul class="list-unstyled mb-0 d-grid gap-3">
+                <li class="d-flex gap-2"><i class="bi bi-envelope text-muted"></i> arjun@example.com</li>
+                <li class="d-flex gap-2"><i class="bi bi-telephone text-muted"></i> +91 98765 43210</li>
+                <li class="d-flex gap-2"><i class="bi bi-geo-alt text-muted"></i> Noida, India</li>
+                <li class="d-flex gap-2"><i class="bi bi-calendar3 text-muted"></i> Joined March 2024</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body d-flex justify-content-around text-center">
+              <div><div class="stat-value mb-0">248</div><small class="text-muted">Orders handled</small></div>
+              <div><div class="stat-value mb-0">36</div><small class="text-muted">Products added</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <ul class="nav nav-tabs card-header-tabs w-100" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-activity" type="button" role="tab" aria-controls="tab-activity" aria-selected="true">Activity</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="edit-tab-btn" data-bs-toggle="tab" data-bs-target="#tab-edit" type="button" role="tab" aria-controls="tab-edit" aria-selected="false">Edit Profile</button>
+                </li>
+              </ul>
+            </div>
+            <div class="card-body tab-content">
+              <div class="tab-pane fade show active" id="tab-activity" role="tabpanel" tabindex="0">
+                <ul class="activity">
+                  <li>
+                    <span class="icon-box icon-box-sm bg-success-subtle text-success"><i class="bi bi-check2-circle"></i></span>
+                    <div><div>Marked order <strong>#1040</strong> as shipped</div><small class="text-muted">Today, 11:20 AM</small></div>
+                  </li>
+                  <li>
+                    <span class="icon-box icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-box-seam"></i></span>
+                    <div><div>Added product <strong>Mechanical Keyboard</strong></div><small class="text-muted">Yesterday, 4:05 PM</small></div>
+                  </li>
+                  <li>
+                    <span class="icon-box icon-box-sm bg-info-subtle text-info-emphasis"><i class="bi bi-person-plus"></i></span>
+                    <div><div>Invited <strong>Karan Shah</strong> as Editor</div><small class="text-muted">22 Nov 2026</small></div>
+                  </li>
+                  <li>
+                    <span class="icon-box icon-box-sm bg-warning-subtle text-warning-emphasis"><i class="bi bi-gear"></i></span>
+                    <div><div>Updated store timezone</div><small class="text-muted">20 Nov 2026</small></div>
+                  </li>
+                </ul>
+              </div>
+              <div class="tab-pane fade" id="tab-edit" role="tabpanel" tabindex="0">
+                <form class="needs-validation" novalidate data-demo-submit="Profile updated">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="pr-first">First name</label>
+                      <input class="form-control" id="pr-first" value="Arjun" required>
+                      <div class="invalid-feedback">Required.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="pr-last">Last name</label>
+                      <input class="form-control" id="pr-last" value="Kumar">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="pr-email">Email</label>
+                      <input class="form-control" id="pr-email" type="email" value="arjun@example.com" required>
+                      <div class="invalid-feedback">Enter a valid email.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="pr-phone">Phone</label>
+                      <input class="form-control" id="pr-phone" type="tel" value="+91 98765 43210">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="pr-bio">Bio</label>
+                      <textarea class="form-control" id="pr-bio" rows="3">Store administrator. Looks after operations, team access and weekly reports.</textarea>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end gap-2">
+                      <button type="reset" class="btn btn-light">Cancel</button>
+                      <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

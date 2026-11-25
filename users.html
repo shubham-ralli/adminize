@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users &amp; Roles · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="users">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Users &amp; Roles</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Users &amp; Roles</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#inviteModal"><i class="bi bi-envelope-plus"></i> Invite User</button>
+        </div>
+      </div>
+
+      <!-- Roles -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="icon-box bg-primary-subtle text-primary"><i class="bi bi-shield-lock"></i></span>
+                <span class="badge badge-soft-primary">3 users</span>
+              </div>
+              <h2 class="card-title mb-1">Admin</h2>
+              <p class="text-muted mb-0">Full access to every page, settings and billing.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="icon-box bg-success-subtle text-success"><i class="bi bi-pencil-square"></i></span>
+                <span class="badge badge-soft-success">5 users</span>
+              </div>
+              <h2 class="card-title mb-1">Editor</h2>
+              <p class="text-muted mb-0">Manage products, orders and customers. No settings.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="icon-box bg-info-subtle text-info-emphasis"><i class="bi bi-eye"></i></span>
+                <span class="badge badge-soft-info">12 users</span>
+              </div>
+              <h2 class="card-title mb-1">Viewer</h2>
+              <p class="text-muted mb-0">Read-only access to dashboard and reports.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div class="card" id="membersTable" data-table data-per-page="10" data-label="members">
+        <div class="card-header"><h2 class="card-title">Team Members</h2></div>
+        <div class="table-toolbar">
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search members..." aria-label="Search members">
+          </div>
+          <select class="form-select w-auto" data-table-filter="role" aria-label="Filter by role">
+            <option value="">All roles</option><option value="admin">Admin</option><option value="editor">Editor</option><option value="viewer">Viewer</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr><th data-sort>User</th><th data-sort>Role</th><th data-sort>Status</th><th>Last Active</th><th class="text-end" data-no-export>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr data-role="admin" data-status="active">
+                <td><div class="user-cell"><span class="avatar">AK</span><div><span class="name">Arjun Kumar</span><small>arjun@example.com</small></div></div></td>
+                <td><span class="badge badge-soft-primary">Admin</span></td>
+                <td><span class="badge badge-soft-success">Active</span></td>
+                <td class="text-muted">Online now</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Arjun Kumar" data-bs-toggle="modal" data-bs-target="#inviteModal" data-modal-title="Edit User" data-modal-submit="Save Changes" data-modal-toast="User updated" data-modal-fill='{"#inv-email": "arjun@example.com", "#inv-role": "Admin"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Remove" data-confirm="Remove Arjun Kumar from the team?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-role="editor" data-status="active">
+                <td><div class="user-cell"><span class="avatar bg-success-subtle text-success-emphasis">MD</span><div><span class="name">Meera Das</span><small>meera@example.com</small></div></div></td>
+                <td><span class="badge badge-soft-success">Editor</span></td>
+                <td><span class="badge badge-soft-success">Active</span></td>
+                <td class="text-muted">10 min ago</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Meera Das" data-bs-toggle="modal" data-bs-target="#inviteModal" data-modal-title="Edit User" data-modal-submit="Save Changes" data-modal-toast="User updated" data-modal-fill='{"#inv-email": "meera@example.com", "#inv-role": "Editor"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Remove" data-confirm="Remove Meera Das from the team?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-role="editor" data-status="invited">
+                <td><div class="user-cell"><span class="avatar bg-warning-subtle text-warning-emphasis">KS</span><div><span class="name">Karan Shah</span><small>karan@example.com</small></div></div></td>
+                <td><span class="badge badge-soft-success">Editor</span></td>
+                <td><span class="badge badge-soft-warning">Invited</span></td>
+                <td class="text-muted">—</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Resend invite" data-toast="Invite resent to karan@example.com" data-bs-toggle="tooltip" data-bs-title="Resend invite"><i class="bi bi-send"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Cancel invite" data-confirm="Cancel invite for Karan Shah?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-role="viewer" data-status="active">
+                <td><div class="user-cell"><span class="avatar bg-info-subtle text-info-emphasis">RI</span><div><span class="name">Riya Iyer</span><small>riya@example.com</small></div></div></td>
+                <td><span class="badge badge-soft-info">Viewer</span></td>
+                <td><span class="badge badge-soft-success">Active</span></td>
+                <td class="text-muted">Yesterday</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Riya Iyer" data-bs-toggle="modal" data-bs-target="#inviteModal" data-modal-title="Edit User" data-modal-submit="Save Changes" data-modal-toast="User updated" data-modal-fill='{"#inv-email": "riya@example.com", "#inv-role": "Viewer"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Remove" data-confirm="Remove Riya Iyer from the team?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-role="viewer" data-status="disabled">
+                <td><div class="user-cell"><span class="avatar bg-danger-subtle text-danger-emphasis">DM</span><div><span class="name">Dev Malhotra</span><small>dev@example.com</small></div></div></td>
+                <td><span class="badge badge-soft-info">Viewer</span></td>
+                <td><span class="badge badge-soft-danger">Disabled</span></td>
+                <td class="text-muted">2 months ago</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Dev Malhotra" data-bs-toggle="modal" data-bs-target="#inviteModal" data-modal-title="Edit User" data-modal-submit="Save Changes" data-modal-toast="User updated" data-modal-fill='{"#inv-email": "dev@example.com", "#inv-role": "Viewer"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Remove" data-confirm="Remove Dev Malhotra from the team?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted small" data-table-info aria-live="polite"></span>
+          <nav aria-label="Members pagination">
+            <ul class="pagination pagination-sm" data-table-pagination></ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+
+<!-- Invite modal -->
+<div class="modal fade" id="inviteModal" tabindex="-1" aria-labelledby="inviteModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content needs-validation" novalidate data-demo-submit="Invite sent">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="inviteModalTitle">Invite User</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label" for="inv-email">Email address</label>
+          <input class="form-control" id="inv-email" type="email" placeholder="name@company.com" required>
+          <div class="invalid-feedback">Enter a valid email.</div>
+        </div>
+        <label class="form-label" for="inv-role">Role</label>
+        <select class="form-select" id="inv-role">
+          <option>Viewer</option><option>Editor</option><option>Admin</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Send Invite</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="dashboard">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <select class="form-select w-auto" data-chart-range aria-label="Revenue chart range">
+            <option value="year">This year</option>
+            <option value="30">Last 30 days</option>
+            <option value="7">Last 7 days</option>
+          </select>
+          <button class="btn btn-light" data-table-export="#recentOrders"><i class="bi bi-download"></i> Export</button>
+          <a href="orders.html#addOrderModal" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Order</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-4 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div>
+                <p class="stat-label">Total Revenue</p>
+                <div class="stat-value">₹4,28,500</div>
+                <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 12.5%</span>
+                <span class="stat-trend text-muted">vs last month</span>
+              </div>
+              <span class="icon-box bg-primary-subtle text-primary"><i class="bi bi-currency-rupee"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div>
+                <p class="stat-label">Orders</p>
+                <div class="stat-value">1,284</div>
+                <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 8.2%</span>
+                <span class="stat-trend text-muted">vs last month</span>
+              </div>
+              <span class="icon-box bg-success-subtle text-success"><i class="bi bi-bag-check"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div>
+                <p class="stat-label">Customers</p>
+                <div class="stat-value">3,912</div>
+                <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 4.1%</span>
+                <span class="stat-trend text-muted">vs last month</span>
+              </div>
+              <span class="icon-box bg-warning-subtle text-warning-emphasis"><i class="bi bi-people"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="card stat-card h-100">
+            <div class="card-body">
+              <div>
+                <p class="stat-label">Refunds</p>
+                <div class="stat-value">38</div>
+                <span class="stat-trend text-danger"><i class="bi bi-arrow-down-right"></i> 2.3%</span>
+                <span class="stat-trend text-muted">vs last month</span>
+              </div>
+              <span class="icon-box bg-danger-subtle text-danger"><i class="bi bi-arrow-counterclockwise"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-8">
+          <div class="card h-100">
+            <div class="card-header">
+              <h2 class="card-title">Revenue Overview</h2>
+              <span class="text-muted small" data-chart-caption>Monthly, amount in thousands</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="revenueChart" aria-label="Monthly revenue line chart" role="img"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card h-100">
+            <div class="card-header"><h2 class="card-title">Sales by Category</h2></div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="categoryChart" aria-label="Sales by category donut chart" role="img"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Recent orders -->
+        <div class="col-xl-8">
+          <div class="card h-100" id="recentOrders" data-table data-per-page="5" data-label="orders">
+            <div class="card-header">
+              <h2 class="card-title">Recent Orders</h2>
+              <a href="orders.html" class="btn btn-sm btn-light">View all</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr><th>Order</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-medium"><a href="order-detail.html?id=1042">#1042</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm">RS</span><span class="name">Rahul Sharma</span></div></td>
+                    <td class="text-muted">25 Nov 2026</td><td>₹2,450</td>
+                    <td><span class="badge badge-soft-success">Paid</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium"><a href="order-detail.html?id=1041">#1041</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm bg-success-subtle text-success-emphasis">PV</span><span class="name">Priya Verma</span></div></td>
+                    <td class="text-muted">25 Nov 2026</td><td>₹1,120</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium"><a href="order-detail.html?id=1040">#1040</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm bg-warning-subtle text-warning-emphasis">AP</span><span class="name">Amit Patel</span></div></td>
+                    <td class="text-muted">24 Nov 2026</td><td>₹5,800</td>
+                    <td><span class="badge badge-soft-info">Shipped</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium"><a href="order-detail.html?id=1039">#1039</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm bg-danger-subtle text-danger-emphasis">NG</span><span class="name">Neha Gupta</span></div></td>
+                    <td class="text-muted">24 Nov 2026</td><td>₹760</td>
+                    <td><span class="badge badge-soft-danger">Cancelled</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-medium"><a href="order-detail.html?id=1038">#1038</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm bg-info-subtle text-info-emphasis">VS</span><span class="name">Vikram Singh</span></div></td>
+                    <td class="text-muted">23 Nov 2026</td><td>₹3,300</td>
+                    <td><span class="badge badge-soft-success">Paid</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity -->
+        <div class="col-xl-4">
+          <div class="card h-100">
+            <div class="card-header"><h2 class="card-title">Recent Activity</h2></div>
+            <div class="card-body">
+              <ul class="activity">
+                <li>
+                  <span class="icon-box icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-cart-plus"></i></span>
+                  <div><div>New order <strong>#1042</strong> placed</div><small class="text-muted">2 min ago</small></div>
+                </li>
+                <li>
+                  <span class="icon-box icon-box-sm bg-success-subtle text-success"><i class="bi bi-person-plus"></i></span>
+                  <div><div>New customer registered</div><small class="text-muted">15 min ago</small></div>
+                </li>
+                <li>
+                  <span class="icon-box icon-box-sm bg-info-subtle text-info-emphasis"><i class="bi bi-truck"></i></span>
+                  <div><div>Order <strong>#1038</strong> shipped</div><small class="text-muted">1 hour ago</small></div>
+                </li>
+                <li>
+                  <span class="icon-box icon-box-sm bg-danger-subtle text-danger"><i class="bi bi-x-circle"></i></span>
+                  <div><div>Order <strong>#1031</strong> cancelled</div><small class="text-muted">3 hours ago</small></div>
+                </li>
+                <li>
+                  <span class="icon-box icon-box-sm bg-warning-subtle text-warning-emphasis"><i class="bi bi-star"></i></span>
+                  <div><div>New 5-star review received</div><small class="text-muted">Yesterday</small></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/vendor/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

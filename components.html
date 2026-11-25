@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Components · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="components" data-bs-spy="scroll" data-bs-target="#toc" data-bs-smooth-scroll="true">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">UI Components</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">UI Components</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <a href="blank.html" class="btn btn-primary"><i class="bi bi-file-earmark-plus"></i> Start a Page</a>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-9">
+          <div class="alert alert-info mb-5" role="note">
+            <i class="bi bi-info-circle"></i>
+            <span>Every page in this template is built only from these pieces. Click <strong>Code</strong> on any card to see and copy its HTML. Colors and sizes come from the tokens at the top of <code>css/style.css</code>.</span>
+          </div>
+
+          <!-- Colors -->
+          <section class="doc-section" id="colors">
+            <h2>Colors</h2>
+            <p>Brand color is a token; status colors are Bootstrap's. Use each status color for one meaning only.</p>
+            <div class="card">
+              <div class="card-body">
+                <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-lg-6">
+                  <div class="col"><div class="swatch bg-primary"></div><div class="fw-medium">Primary</div><code>--app-primary</code><small class="d-block text-muted">Actions, active</small></div>
+                  <div class="col"><div class="swatch bg-success"></div><div class="fw-medium">Success</div><code>success</code><small class="d-block text-muted">Paid, Active</small></div>
+                  <div class="col"><div class="swatch bg-warning"></div><div class="fw-medium">Warning</div><code>warning</code><small class="d-block text-muted">Pending</small></div>
+                  <div class="col"><div class="swatch bg-danger"></div><div class="fw-medium">Danger</div><code>danger</code><small class="d-block text-muted">Delete, Cancelled</small></div>
+                  <div class="col"><div class="swatch bg-info"></div><div class="fw-medium">Info</div><code>info</code><small class="d-block text-muted">Shipped</small></div>
+                  <div class="col"><div class="swatch bg-secondary"></div><div class="fw-medium">Secondary</div><code>secondary</code><small class="d-block text-muted">Draft, muted</small></div>
+                </div>
+                <hr class="my-4">
+                <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-lg-6">
+                  <div class="col"><div class="swatch swatch-outline" style="background: var(--app-bg)"></div><code>--app-bg</code><small class="d-block text-muted">Page</small></div>
+                  <div class="col"><div class="swatch swatch-outline" style="background: var(--app-surface)"></div><code>--app-surface</code><small class="d-block text-muted">Cards</small></div>
+                  <div class="col"><div class="swatch swatch-outline" style="background: var(--app-surface-2)"></div><code>--app-surface-2</code><small class="d-block text-muted">Inputs, table head</small></div>
+                  <div class="col"><div class="swatch swatch-outline" style="background: var(--app-border)"></div><code>--app-border</code><small class="d-block text-muted">Borders</small></div>
+                  <div class="col"><div class="swatch" style="background: var(--app-muted)"></div><code>--app-muted</code><small class="d-block text-muted">Secondary text</small></div>
+                  <div class="col"><div class="swatch" style="background: var(--app-sidebar-bg)"></div><code>--app-sidebar-bg</code><small class="d-block text-muted">Sidebar</small></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Typography -->
+          <section class="doc-section" id="typography">
+            <h2>Typography</h2>
+            <p>Inter, 14px base. Use the classes, not inline sizes.</p>
+            <div class="card">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead><tr><th>Sample</th><th>Class</th><th>Size / weight</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="page-title">Page title</span></td><td><code>.page-title</code></td><td class="text-muted">22px / 600</td></tr>
+                    <tr><td><span class="card-title">Card title</span></td><td><code>.card-title</code></td><td class="text-muted">16px / 600</td></tr>
+                    <tr><td><span class="stat-value">₹4,28,500</span></td><td><code>.stat-value</code></td><td class="text-muted">26px / 700</td></tr>
+                    <tr><td><span class="text-label">Section label</span></td><td><code>.text-label</code></td><td class="text-muted">12px / 600 uppercase</td></tr>
+                    <tr><td>Body text for paragraphs and cells.</td><td><code>body</code></td><td class="text-muted">14px / 400</td></tr>
+                    <tr><td><small class="text-muted">Meta text, timestamps, help text.</small></td><td><code>small.text-muted</code></td><td class="text-muted">12px</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Buttons -->
+          <section class="doc-section" id="buttons">
+            <h2>Buttons</h2>
+            <p>One primary button per page. Heights: <code>.btn-sm</code> 32px, default 38px, <code>.btn-lg</code> 46px.</p>
+            <div class="card mb-4">
+              <div class="card-header"><h3 class="card-title">Variants</h3></div>
+              <div class="card-body demo" data-demo>
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-light">Secondary</button>
+                <button class="btn btn-outline-primary">Outline</button>
+                <button class="btn btn-danger">Delete</button>
+                <button class="btn btn-outline-danger">Outline Danger</button>
+                <button class="btn btn-link">Link</button>
+              </div>
+            </div>
+            <div class="card mb-4">
+              <div class="card-header"><h3 class="card-title">Sizes &amp; icons</h3></div>
+              <div class="card-body demo" data-demo>
+                <button class="btn btn-primary btn-sm">Small</button>
+                <button class="btn btn-primary">Default</button>
+                <button class="btn btn-primary btn-lg">Large</button>
+                <button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add New</button>
+                <button class="btn btn-light"><i class="bi bi-download"></i> Export</button>
+                <button class="btn btn-light btn-icon" aria-label="Edit" data-bs-toggle="tooltip" data-bs-title="Edit"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-bs-toggle="tooltip" data-bs-title="Delete"><i class="bi bi-trash"></i></button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">States &amp; groups</h3></div>
+              <div class="card-body demo" data-demo>
+                <button class="btn btn-primary" disabled>Disabled</button>
+                <button class="btn btn-primary" disabled>
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Saving...
+                </button>
+                <div class="btn-group" role="group" aria-label="Date range">
+                  <input type="radio" class="btn-check" name="range" id="range-day" checked>
+                  <label class="btn btn-outline-primary" for="range-day">Day</label>
+                  <input type="radio" class="btn-check" name="range" id="range-week">
+                  <label class="btn btn-outline-primary" for="range-week">Week</label>
+                  <input type="radio" class="btn-check" name="range" id="range-month">
+                  <label class="btn btn-outline-primary" for="range-month">Month</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Badges & avatars -->
+          <section class="doc-section" id="badges">
+            <h2>Badges &amp; Avatars</h2>
+            <p>Status badges always use the soft style. Same status, same color, on every page.</p>
+            <div class="card mb-4">
+              <div class="card-header"><h3 class="card-title">Status badges</h3></div>
+              <div class="card-body demo" data-demo>
+                <span class="badge badge-soft-success">Paid</span>
+                <span class="badge badge-soft-success">Active</span>
+                <span class="badge badge-soft-warning">Pending</span>
+                <span class="badge badge-soft-info">Shipped</span>
+                <span class="badge badge-soft-danger">Cancelled</span>
+                <span class="badge badge-soft-secondary">Draft</span>
+                <span class="badge badge-soft-primary">Admin</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Avatars</h3></div>
+              <div class="card-body demo" data-demo>
+                <span class="avatar avatar-sm">AK</span>
+                <span class="avatar bg-success-subtle text-success-emphasis">PV</span>
+                <span class="avatar avatar-lg bg-warning-subtle text-warning-emphasis">AP</span>
+                <span class="avatar avatar-xl bg-danger-subtle text-danger-emphasis">NG</span>
+                <div class="avatar-group">
+                  <span class="avatar">RS</span>
+                  <span class="avatar bg-success-subtle text-success-emphasis">PV</span>
+                  <span class="avatar bg-info-subtle text-info-emphasis">VS</span>
+                  <span class="avatar bg-secondary-subtle text-secondary-emphasis">+5</span>
+                </div>
+                <div class="user-cell">
+                  <span class="avatar">RS</span>
+                  <div><span class="name">Rahul Sharma</span><small>rahul@example.com</small></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cards -->
+          <section class="doc-section" id="cards">
+            <h2>Cards</h2>
+            <p>Header (title left, small action right), body, optional footer. Same padding everywhere.</p>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-header"><h3 class="card-title">Stat card</h3></div>
+                  <div class="card-body" data-demo>
+                    <div class="card stat-card shadow-none">
+                      <div class="card-body">
+                        <div>
+                          <p class="stat-label">Orders</p>
+                          <div class="stat-value">1,284</div>
+                          <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 8.2%</span>
+                          <span class="stat-trend text-muted">vs last month</span>
+                        </div>
+                        <span class="icon-box bg-success-subtle text-success"><i class="bi bi-bag-check"></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-header"><h3 class="card-title">Progress</h3></div>
+                  <div class="card-body" data-demo>
+                    <div class="d-flex justify-content-between small mb-1"><span>Monthly goal</span><span class="fw-medium">72%</span></div>
+                    <div class="progress mb-3" role="progressbar" aria-label="Monthly goal" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
+                      <div class="progress-bar" style="width: 72%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-1"><span>Storage used</span><span class="fw-medium">91%</span></div>
+                    <div class="progress" role="progressbar" aria-label="Storage used" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
+                      <div class="progress-bar bg-danger" style="width: 91%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header"><h3 class="card-title">Empty state</h3></div>
+                  <div class="card-body" data-demo>
+                    <div class="empty-state">
+                      <span class="icon-box bg-primary-subtle text-primary"><i class="bi bi-inbox"></i></span>
+                      <h4 class="card-title mb-1">No orders yet</h4>
+                      <p class="text-muted mb-3">When customers place orders they will show up here.</p>
+                      <button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Create Order</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Forms -->
+          <section class="doc-section" id="forms">
+            <h2>Forms</h2>
+            <p>Label on top, 38px controls, Cancel + Save at the bottom right. Add <code>.needs-validation</code> + <code>novalidate</code> for validation styles.</p>
+            <div class="card mb-4">
+              <div class="card-header"><h3 class="card-title">Form layout &amp; validation</h3></div>
+              <div class="card-body" data-demo>
+                <form class="needs-validation" novalidate data-demo-submit="Form is valid">
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="form-label" for="f-name">Full name</label>
+                      <input class="form-control" id="f-name" placeholder="Rahul Sharma" required>
+                      <div class="invalid-feedback">Name is required.</div>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="f-role">Role</label>
+                      <select class="form-select" id="f-role">
+                        <option>Admin</option><option>Editor</option><option>Viewer</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="f-price">Price</label>
+                      <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input class="form-control" id="f-price" type="number" placeholder="0.00">
+                      </div>
+                      <div class="form-text">Help text sits under the field.</div>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="f-search">Search with icon</label>
+                      <div class="input-icon">
+                        <i class="bi bi-search"></i>
+                        <input class="form-control" id="f-search" type="search" placeholder="Search...">
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="f-note">Note</label>
+                      <textarea class="form-control" id="f-note" rows="3"></textarea>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end gap-2">
+                      <button type="reset" class="btn btn-light">Cancel</button>
+                      <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-header"><h3 class="card-title">Checks &amp; switches</h3></div>
+                  <div class="card-body" data-demo>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="f-check" checked>
+                      <label class="form-check-label" for="f-check">Checkbox</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio" name="f-radio" id="f-radio" checked>
+                      <label class="form-check-label" for="f-radio">Radio</label>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="f-switch" checked>
+                      <label class="form-check-label" for="f-switch">Switch</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100">
+                  <div class="card-header"><h3 class="card-title">File upload</h3></div>
+                  <div class="card-body" data-demo>
+                    <label class="dropzone" for="f-file">
+                      <i class="bi bi-cloud-arrow-up"></i>
+                      <span class="d-block fw-medium">Click to upload</span>
+                      <small>PNG or JPG, up to 2 MB</small>
+                    </label>
+                    <input class="visually-hidden" id="f-file" type="file" accept="image/png, image/jpeg">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feedback -->
+          <section class="doc-section" id="feedback">
+            <h2>Feedback</h2>
+            <p>Alerts for page messages, toasts for "saved" confirmations, the shared modal before deleting.</p>
+            <div class="card mb-4">
+              <div class="card-header"><h3 class="card-title">Alerts</h3></div>
+              <div class="card-body" data-demo>
+                <div class="alert alert-success" role="alert"><i class="bi bi-check-circle"></i><span>Changes saved successfully.</span></div>
+                <div class="alert alert-warning" role="alert"><i class="bi bi-exclamation-triangle"></i><span>3 products are low on stock.</span></div>
+                <div class="alert alert-danger alert-dismissible fade show mb-0" role="alert">
+                  <i class="bi bi-x-circle"></i><span>Payment failed. Please try again.</span>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Toast, confirm &amp; loading</h3></div>
+              <div class="card-body demo" data-demo>
+                <button class="btn btn-light" onclick="showToast('Saved successfully')"><i class="bi bi-bell"></i> Show Toast</button>
+                <button class="btn btn-light" onclick="showToast('Something went wrong', 'danger')"><i class="bi bi-bell"></i> Error Toast</button>
+                <button class="btn btn-outline-danger" data-confirm="This is the shared delete confirmation."><i class="bi bi-trash"></i> Confirm Modal</button>
+                <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></span>
+                <span class="spinner-grow spinner-grow-sm text-primary" role="status"><span class="visually-hidden">Loading...</span></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Navigation -->
+          <section class="doc-section" id="navigation">
+            <h2>Navigation</h2>
+            <p>Tabs inside cards, pills for settings-style menus, dropdowns for extra actions.</p>
+            <div class="card mb-4">
+              <div class="card-header">
+                <ul class="nav nav-tabs card-header-tabs w-100" role="tablist">
+                  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#demo-tab-1" type="button" role="tab" aria-selected="true">Overview</button></li>
+                  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#demo-tab-2" type="button" role="tab" aria-selected="false">Details</button></li>
+                </ul>
+              </div>
+              <div class="card-body tab-content">
+                <div class="tab-pane fade show active" id="demo-tab-1" role="tabpanel" tabindex="0">Tabs in a card header: <code>.nav-tabs.card-header-tabs</code>.</div>
+                <div class="tab-pane fade" id="demo-tab-2" role="tabpanel" tabindex="0">Second tab content.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Pills, breadcrumb, dropdown</h3></div>
+              <div class="card-body" data-demo>
+                <nav class="nav nav-pills mb-4">
+                  <a class="nav-link active" aria-current="page" href="#"><i class="bi bi-shop"></i> General</a>
+                  <a class="nav-link" href="#"><i class="bi bi-bell"></i> Notifications</a>
+                  <a class="nav-link" href="#"><i class="bi bi-shield-lock"></i> Security</a>
+                </nav>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Products</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Add Product</li>
+                  </ol>
+                </nav>
+                <div class="dropdown">
+                  <button class="btn btn-light" data-bs-toggle="dropdown" aria-expanded="false">Actions <i class="bi bi-chevron-down small"></i></button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-copy me-2"></i>Duplicate</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tables -->
+          <section class="doc-section" id="tables">
+            <h2>Data Tables</h2>
+            <p>Live search, filters and pagination with <code>js/table.js</code>. Below are <strong>two tables on one page</strong>: each one has its own search and page, and neither affects the other.</p>
+
+            <div class="card mb-4" data-table data-per-page="5" data-label="invoices">
+              <div class="card-header"><h3 class="card-title">Invoices</h3><span class="badge badge-soft-primary">Table 1</span></div>
+              <div class="table-toolbar">
+                <div class="search">
+                  <i class="bi bi-search"></i>
+                  <input class="form-control" type="search" data-table-search placeholder="Search invoices..." aria-label="Search invoices">
+                </div>
+                <select class="form-select w-auto" data-table-filter="status" aria-label="Filter by status">
+                  <option value="">All status</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option>
+                </select>
+                <select class="form-select w-auto" data-table-per-page aria-label="Rows per page">
+                  <option value="5">5 / page</option><option value="10">10 / page</option><option value="25">25 / page</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th style="width: 1%"><input class="form-check-input" type="checkbox" data-check-all aria-label="Select all"></th>
+                      <th>Invoice</th><th>Customer</th><th>Amount</th><th>Status</th><th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2001</td><td>Rahul Sharma</td><td>₹2,450</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2001?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2002</td><td>Priya Verma</td><td>₹1,120</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2002?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2003</td><td>Amit Patel</td><td>₹5,800</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2003?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="cancelled"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2004</td><td>Neha Gupta</td><td>₹760</td><td><span class="badge badge-soft-danger">Cancelled</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2004?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2005</td><td>Vikram Singh</td><td>₹3,300</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2005?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2006</td><td>Sneha Kapoor</td><td>₹1,999</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2006?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2007</td><td>Manish Joshi</td><td>₹8,240</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2007?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2008</td><td>Anjali Rao</td><td>₹1,450</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2008?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2009</td><td>Karan Shah</td><td>₹4,100</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2009?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="cancelled"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2010</td><td>Riya Iyer</td><td>₹990</td><td><span class="badge badge-soft-danger">Cancelled</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2010?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2011</td><td>Dev Malhotra</td><td>₹6,350</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2011?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2012</td><td>Meera Das</td><td>₹2,780</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2012?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2013</td><td>Arjun Kumar</td><td>₹1,640</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2013?"><i class="bi bi-trash"></i></button></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer">
+                <span class="text-muted small" data-table-info aria-live="polite"></span>
+                <nav aria-label="Invoices pagination"><ul class="pagination pagination-sm" data-table-pagination></ul></nav>
+              </div>
+            </div>
+
+            <div class="card mb-4" data-table data-per-page="4" data-label="products">
+              <div class="card-header"><h3 class="card-title">Products</h3><span class="badge badge-soft-info">Table 2</span></div>
+              <div class="table-toolbar">
+                <div class="search">
+                  <i class="bi bi-search"></i>
+                  <input class="form-control" type="search" data-table-search placeholder="Search products..." aria-label="Search products">
+                </div>
+                <select class="form-select w-auto" data-table-filter="category" aria-label="Filter by category">
+                  <option value="">All categories</option><option value="electronics">Electronics</option><option value="fashion">Fashion</option><option value="home">Home</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+                  <tbody>
+                    <tr data-category="electronics"><td class="fw-medium">Wireless Headphones</td><td>Electronics</td><td>₹2,999</td><td>124</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Smart Watch Pro</td><td>Electronics</td><td>₹5,499</td><td>6</td></tr>
+                    <tr data-category="fashion"><td class="fw-medium">Travel Backpack</td><td>Fashion</td><td>₹1,799</td><td>58</td></tr>
+                    <tr data-category="home"><td class="fw-medium">Desk Lamp LED</td><td>Home</td><td>₹899</td><td>0</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Mirrorless Camera</td><td>Electronics</td><td>₹54,990</td><td>12</td></tr>
+                    <tr data-category="home"><td class="fw-medium">Ceramic Mug Set</td><td>Home</td><td>₹649</td><td>40</td></tr>
+                    <tr data-category="fashion"><td class="fw-medium">Classic Sunglasses</td><td>Fashion</td><td>₹1,299</td><td>77</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Mechanical Keyboard</td><td>Electronics</td><td>₹4,250</td><td>33</td></tr>
+                    <tr data-category="fashion"><td class="fw-medium">Leather Wallet</td><td>Fashion</td><td>₹999</td><td>91</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer">
+                <span class="text-muted small" data-table-info aria-live="polite"></span>
+                <nav aria-label="Products pagination"><ul class="pagination pagination-sm" data-table-pagination></ul></nav>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">How to use</h3></div>
+              <div class="card-body">
+                <ol class="mb-3 ps-3">
+                  <li>Load <code>js/table.js</code> after <code>js/app.js</code>.</li>
+                  <li>Wrap the table and its controls in an element with <code>data-table</code>.</li>
+                  <li>Add only the controls you need. Each control belongs to the nearest <code>data-table</code> wrapper.</li>
+                </ol>
+<pre class="code-block"><code>&lt;div class="card" data-table data-per-page="10" data-label="orders"&gt;
+  &lt;input type="search" class="form-control" data-table-search&gt;
+  &lt;select class="form-select" data-table-filter="status"&gt;   &lt;!-- matches &lt;tr data-status="paid"&gt; --&gt;
+    &lt;option value=""&gt;All&lt;/option&gt;&lt;option value="paid"&gt;Paid&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;select class="form-select" data-table-per-page&gt;...&lt;/select&gt;
+  &lt;table class="table"&gt;...&lt;/table&gt;
+  &lt;span data-table-info&gt;&lt;/span&gt;
+  &lt;ul class="pagination" data-table-pagination&gt;&lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  // optional, from your own code
+  const t = TableKit.get(document.querySelector('#myTable'));
+  t.search('rahul'); t.goTo(2); t.refresh();
+&lt;/script&gt;</code></pre>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- On this page -->
+        <div class="col-xl-3 d-none d-xl-block">
+          <nav class="toc" id="toc" aria-label="On this page">
+            <div class="text-label mb-2">On this page</div>
+            <nav class="nav flex-column">
+              <a class="nav-link" href="#colors">Colors</a>
+              <a class="nav-link" href="#typography">Typography</a>
+              <a class="nav-link" href="#buttons">Buttons</a>
+              <a class="nav-link" href="#badges">Badges &amp; Avatars</a>
+              <a class="nav-link" href="#cards">Cards</a>
+              <a class="nav-link" href="#forms">Forms</a>
+              <a class="nav-link" href="#feedback">Feedback</a>
+              <a class="nav-link" href="#navigation">Navigation</a>
+              <a class="nav-link" href="#tables">Data Tables</a>
+            </nav>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+<script src="js/components.js"></script>
+</body>
+</html>

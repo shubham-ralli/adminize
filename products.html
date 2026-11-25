@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="products">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Products</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Products</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <label class="btn btn-light"><i class="bi bi-upload"></i> Import<input type="file" accept=".csv" hidden data-demo-file></label>
+          <a href="product-add.html" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Product</a>
+        </div>
+      </div>
+
+      <div data-table data-per-page="8" data-label="products">
+      <div class="card mb-4">
+        <div class="table-toolbar border-0">
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search products..." aria-label="Search products">
+          </div>
+          <select class="form-select w-auto" data-table-filter="category" aria-label="Category">
+            <option value="">All categories</option><option value="electronics">Electronics</option><option value="fashion">Fashion</option><option value="home">Home</option>
+          </select>
+          <select class="form-select w-auto" data-table-sort aria-label="Sort by">
+            <option value="">Newest first</option><option value="price:asc">Price: low to high</option><option value="price:desc">Price: high to low</option><option value="name:asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4" data-table-body>
+        <div class="col" data-item data-category="electronics" data-price="2999" data-name="Wireless Headphones">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-headphones"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Electronics</div>
+              <h2 class="card-title mb-2">Wireless Headphones</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹2,999</span>
+                <span class="badge badge-soft-success">In stock · 124</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Wireless Headphones?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="electronics" data-price="5499" data-name="Smart Watch Pro">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-smartwatch"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Electronics</div>
+              <h2 class="card-title mb-2">Smart Watch Pro</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹5,499</span>
+                <span class="badge badge-soft-warning">Low · 6</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Smart Watch Pro?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="fashion" data-price="1799" data-name="Travel Backpack">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-backpack"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Fashion</div>
+              <h2 class="card-title mb-2">Travel Backpack</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹1,799</span>
+                <span class="badge badge-soft-success">In stock · 58</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Travel Backpack?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="home" data-price="899" data-name="Desk Lamp LED">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-lamp"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Home</div>
+              <h2 class="card-title mb-2">Desk Lamp LED</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹899</span>
+                <span class="badge badge-soft-danger">Out of stock</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Desk Lamp LED?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="electronics" data-price="54990" data-name="Mirrorless Camera">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-camera"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Electronics</div>
+              <h2 class="card-title mb-2">Mirrorless Camera</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹54,990</span>
+                <span class="badge badge-soft-success">In stock · 12</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Mirrorless Camera?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="home" data-price="649" data-name="Ceramic Mug Set">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-cup-hot"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Home</div>
+              <h2 class="card-title mb-2">Ceramic Mug Set</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹649</span>
+                <span class="badge badge-soft-secondary">Draft</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Ceramic Mug Set?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="fashion" data-price="1299" data-name="Classic Sunglasses">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-sunglasses"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Fashion</div>
+              <h2 class="card-title mb-2">Classic Sunglasses</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹1,299</span>
+                <span class="badge badge-soft-success">In stock · 77</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Classic Sunglasses?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="col" data-item data-category="electronics" data-price="4250" data-name="Mechanical Keyboard">
+          <div class="card h-100">
+            <div class="product-img"><i class="bi bi-keyboard"></i></div>
+            <div class="card-body">
+              <div class="text-label mb-1">Electronics</div>
+              <h2 class="card-title mb-2">Mechanical Keyboard</h2>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-semibold">₹4,250</span>
+                <span class="badge badge-soft-success">In stock · 33</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="product-add.html" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Mechanical Keyboard?"><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <span class="text-muted small" data-table-info aria-live="polite"></span>
+        <nav aria-label="Products pagination">
+          <ul class="pagination pagination-sm" data-table-pagination></ul>
+        </nav>
+      </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+</body>
+</html>

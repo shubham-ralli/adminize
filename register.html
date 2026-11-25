@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body>
+<main class="auth">
+  <button class="btn btn-light btn-icon auth-theme" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <a href="index.html" class="brand"><span class="brand-logo"><i class="bi bi-lightning-charge-fill"></i></span> Adminize</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h1 class="h4 mb-1">Create an account</h1>
+        <p class="text-muted mb-4">Set up your admin account in a minute.</p>
+
+        <!-- Demo: submits to index.html. Point action to your sign-up endpoint. -->
+        <form class="needs-validation" action="index.html" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="reg-name">Full name</label>
+            <input class="form-control form-control-lg" id="reg-name" autocomplete="name" required>
+            <div class="invalid-feedback">Enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-control form-control-lg" id="reg-email" type="email" placeholder="you@company.com" autocomplete="email" required>
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reg-password">Password</label>
+            <div class="input-group has-validation">
+              <input class="form-control form-control-lg" id="reg-password" type="password" minlength="8" autocomplete="new-password" required>
+              <button class="btn btn-light btn-lg btn-icon" type="button" data-toggle-password="#reg-password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              <div class="invalid-feedback">At least 8 characters.</div>
+            </div>
+            <div class="form-text">Use 8 or more characters.</div>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="reg-terms" required>
+            <label class="form-check-label" for="reg-terms">I agree to the Terms and Privacy Policy</label>
+            <div class="invalid-feedback">You must agree before continuing.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Create Account</button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center text-muted mt-4 mb-0">Already have an account? <a href="login.html" class="fw-medium">Sign in</a></p>
+  </div>
+</main>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

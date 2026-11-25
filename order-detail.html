@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Details · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="orders">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Order #<span data-order-id>1042</span> <span class="badge badge-soft-success align-middle ms-1 fs-6">Paid</span></h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item"><a href="orders.html">Orders</a></li>
+              <li class="breadcrumb-item active" aria-current="page">#<span data-order-id>1042</span></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-light" data-print><i class="bi bi-printer"></i> Print Invoice</button>
+          <button class="btn btn-primary" data-toast="Order marked as shipped"><i class="bi bi-truck"></i> Mark as Shipped</button>
+        </div>
+      </div>
+
+      <!-- Shown only when printing -->
+      <div class="print-only mb-4">
+        <div class="d-flex justify-content-between">
+          <div><div class="brand"><span class="brand-logo"><i class="bi bi-lightning-charge-fill"></i></span> Adminize Store</div>
+            <small class="text-muted d-block mt-2">Sector 62, Noida, Uttar Pradesh 201301</small></div>
+          <div class="text-end"><div class="h4 mb-1">INVOICE</div><small class="text-muted">Order #<span data-order-id>1042</span> · 25 Nov 2026</small></div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Items</h2><span class="text-muted small">3 items</span></div>
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><div class="user-cell"><span class="icon-box icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-headphones"></i></span><div><span class="name">Wireless Headphones</span><small>SKU-1001</small></div></div></td>
+                    <td>₹1,200</td><td>1</td><td class="text-end">₹1,200</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="icon-box icon-box-sm bg-success-subtle text-success"><i class="bi bi-cup-hot"></i></span><div><span class="name">Ceramic Mug Set</span><small>SKU-2044</small></div></div></td>
+                    <td>₹325</td><td>2</td><td class="text-end">₹650</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="icon-box icon-box-sm bg-warning-subtle text-warning-emphasis"><i class="bi bi-lamp"></i></span><div><span class="name">Desk Lamp LED</span><small>SKU-3310</small></div></div></td>
+                    <td>₹420</td><td>1</td><td class="text-end">₹420</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-body border-top">
+              <dl class="summary ms-auto mb-0">
+                <dt>Subtotal</dt><dd>₹2,270</dd>
+                <dt>Shipping</dt><dd>₹60</dd>
+                <dt>Tax (GST 5%)</dt><dd>₹120</dd>
+                <dt class="summary-total">Total</dt><dd class="summary-total">₹2,450</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="card no-print">
+            <div class="card-header"><h2 class="card-title">Order Timeline</h2></div>
+            <div class="card-body">
+              <ol class="timeline">
+                <li class="done"><span class="timeline-dot"></span><div class="fw-medium">Order placed</div><small class="text-muted">25 Nov 2026, 10:12 AM</small></li>
+                <li class="done"><span class="timeline-dot"></span><div class="fw-medium">Payment confirmed</div><small class="text-muted">25 Nov 2026, 10:13 AM · UPI</small></li>
+                <li class="current"><span class="timeline-dot"></span><div class="fw-medium">Packing</div><small class="text-muted">In progress</small></li>
+                <li><span class="timeline-dot"></span><div class="fw-medium text-muted">Shipped</div><small class="text-muted">Pending</small></li>
+                <li><span class="timeline-dot"></span><div class="fw-medium text-muted">Delivered</div><small class="text-muted">Pending</small></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Customer</h2><a href="customers.html" class="small no-print">View all</a></div>
+            <div class="card-body">
+              <div class="user-cell mb-3">
+                <span class="avatar avatar-lg">RS</span>
+                <div><span class="name">Rahul Sharma</span><small>24 orders</small></div>
+              </div>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li class="d-flex gap-2"><i class="bi bi-envelope text-muted"></i> rahul@example.com</li>
+                <li class="d-flex gap-2"><i class="bi bi-telephone text-muted"></i> +91 98765 43210</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card mb-4">
+            <div class="card-header"><h2 class="card-title">Shipping Address</h2></div>
+            <div class="card-body">
+              <address class="mb-0">
+                Rahul Sharma<br>
+                B-42, Lajpat Nagar II<br>
+                New Delhi, Delhi 110024<br>
+                India
+              </address>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Payment</h2><span class="badge badge-soft-success">Paid</span></div>
+            <div class="card-body">
+              <dl class="summary mb-0">
+                <dt>Method</dt><dd>UPI</dd>
+                <dt>Transaction ID</dt><dd>TXN8842019</dd>
+                <dt>Paid on</dt><dd>25 Nov 2026</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Demo: show the order number from order-detail.html?id=1042
+  const orderId = new URLSearchParams(location.search).get('id');
+  if (/^\d+$/.test(orderId || '')) {
+    document.querySelectorAll('[data-order-id]').forEach((el) => { el.textContent = orderId; });
+    document.title = `Order #${orderId} · Adminize`;
+  }
+</script>
+</body>
+</html>

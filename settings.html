@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="settings">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Settings</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <div class="card">
+            <div class="card-body p-2">
+              <nav class="nav nav-pills flex-column" role="tablist">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-general" type="button" role="tab" aria-controls="tab-general" aria-selected="true"><i class="bi bi-shop"></i> General</button>
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-notify" type="button" role="tab" aria-controls="tab-notify" aria-selected="false"><i class="bi bi-bell"></i> Notifications</button>
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-security" type="button" role="tab" aria-controls="tab-security" aria-selected="false"><i class="bi bi-shield-lock"></i> Security</button>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="tab-content">
+            <!-- General -->
+            <div class="tab-pane fade show active" id="tab-general" role="tabpanel" tabindex="0">
+              <form class="card needs-validation" novalidate data-demo-submit="Settings saved">
+                <div class="card-header"><h2 class="card-title">Store Details</h2></div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label" for="s-name">Store name</label>
+                      <input class="form-control" id="s-name" value="Adminize Store" required>
+                      <div class="invalid-feedback">Store name is required.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="s-email">Contact email</label>
+                      <input class="form-control" id="s-email" type="email" value="support@example.com" required>
+                      <div class="invalid-feedback">Enter a valid email.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="s-phone">Phone</label>
+                      <input class="form-control" id="s-phone" type="tel" value="+91 98765 43210">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="s-currency">Currency</label>
+                      <select class="form-select" id="s-currency">
+                        <option selected>INR (₹)</option><option>USD ($)</option><option>EUR (€)</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="s-tz">Timezone</label>
+                      <select class="form-select" id="s-tz">
+                        <option selected>Asia/Kolkata (GMT+5:30)</option><option>UTC</option><option>America/New_York</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="s-lang">Language</label>
+                      <select class="form-select" id="s-lang">
+                        <option selected>English</option><option>Hindi</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="s-address">Address</label>
+                      <textarea class="form-control" id="s-address" rows="3">Sector 62, Noida, Uttar Pradesh 201301</textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer justify-content-end">
+                  <button type="reset" class="btn btn-light">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Notifications -->
+            <div class="tab-pane fade" id="tab-notify" role="tabpanel" tabindex="0">
+              <form class="card" data-demo-submit="Notification preferences saved">
+                <div class="card-header"><h2 class="card-title">Email Notifications</h2></div>
+                <div class="card-body py-0">
+                  <div class="setting-row">
+                    <div><div class="fw-medium">New orders</div><small class="text-muted">Get an email for every new order.</small></div>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="New orders"></div>
+                  </div>
+                  <div class="setting-row">
+                    <div><div class="fw-medium">Low stock alerts</div><small class="text-muted">When a product drops below 10 units.</small></div>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Low stock alerts"></div>
+                  </div>
+                  <div class="setting-row">
+                    <div><div class="fw-medium">New customer sign-ups</div><small class="text-muted">Daily summary of new customers.</small></div>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" aria-label="New customer sign-ups"></div>
+                  </div>
+                  <div class="setting-row">
+                    <div><div class="fw-medium">Weekly report</div><small class="text-muted">Sales summary every Monday.</small></div>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" checked aria-label="Weekly report"></div>
+                  </div>
+                </div>
+                <div class="card-footer justify-content-end">
+                  <button type="submit" class="btn btn-primary">Save Preferences</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Security -->
+            <div class="tab-pane fade" id="tab-security" role="tabpanel" tabindex="0">
+              <form class="card mb-4 needs-validation" novalidate data-demo-submit="Password updated">
+                <div class="card-header"><h2 class="card-title">Change Password</h2></div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label class="form-label" for="sec-current">Current password</label>
+                      <input class="form-control" id="sec-current" type="password" autocomplete="current-password" required>
+                      <div class="invalid-feedback">Enter your current password.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="sec-new">New password</label>
+                      <input class="form-control" id="sec-new" type="password" minlength="8" autocomplete="new-password" required>
+                      <div class="invalid-feedback">At least 8 characters.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label" for="sec-confirm">Confirm new password</label>
+                      <input class="form-control" id="sec-confirm" type="password" minlength="8" autocomplete="new-password" required>
+                      <div class="invalid-feedback">Please confirm the password.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer justify-content-end">
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+              </form>
+
+              <div class="card">
+                <div class="card-header"><h2 class="card-title">Two-Factor &amp; Sessions</h2></div>
+                <div class="card-body py-0">
+                  <div class="setting-row">
+                    <div><div class="fw-medium">Two-factor authentication</div><small class="text-muted">Ask for a code from your authenticator app at login.</small></div>
+                    <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" aria-label="Two-factor authentication"></div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="d-flex gap-3 align-items-center">
+                      <span class="icon-box icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-laptop"></i></span>
+                      <div><div class="fw-medium">Chrome on macOS <span class="badge badge-soft-success ms-1">This device</span></div><small class="text-muted">Noida, India · Active now</small></div>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div class="d-flex gap-3 align-items-center">
+                      <span class="icon-box icon-box-sm bg-secondary-subtle text-secondary"><i class="bi bi-phone"></i></span>
+                      <div><div class="fw-medium">Safari on iPhone</div><small class="text-muted">Delhi, India · 2 days ago</small></div>
+                    </div>
+                    <button class="btn btn-outline-danger btn-sm" data-confirm="Sign out this device?">Sign out</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

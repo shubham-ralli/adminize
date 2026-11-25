@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="customers">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Customers</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Customers</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-light" data-table-export="#customersTable"><i class="bi bi-download"></i> Export</button>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#customerModal"><i class="bi bi-plus-lg"></i> Add Customer</button>
+        </div>
+      </div>
+
+      <div class="card" id="customersTable" data-table data-per-page="5" data-label="customers">
+        <div class="table-toolbar">
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search customers..." aria-label="Search customers">
+          </div>
+          <select class="form-select w-auto" data-table-filter="status" aria-label="Filter by status">
+            <option value="">All status</option><option value="active">Active</option><option value="blocked">Blocked</option>
+          </select>
+          <select class="form-select w-auto" data-table-per-page aria-label="Rows per page">
+            <option value="5">5 / page</option><option value="10">10 / page</option><option value="25">25 / page</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr><th data-sort>Customer</th><th>Phone</th><th data-sort>City</th><th data-sort>Orders</th><th data-sort>Total Spent</th><th data-sort>Status</th><th data-sort>Joined</th><th class="text-end" data-no-export>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr data-status="active">
+                <td><div class="user-cell"><span class="avatar">RS</span><div><span class="name">Rahul Sharma</span><small>rahul@example.com</small></div></div></td>
+                <td>+91 98765 43210</td><td>Delhi</td><td>24</td><td class="fw-medium">₹48,200</td>
+                <td><span class="badge badge-soft-success">Active</span></td><td class="text-muted" data-sort-value="2025-01-12">12 Jan 2025</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Rahul Sharma" data-bs-toggle="modal" data-bs-target="#customerModal" data-modal-title="Edit Customer" data-modal-submit="Save Changes" data-modal-toast="Customer updated" data-modal-fill='{"#cu-first": "Rahul", "#cu-last": "Sharma", "#cu-email": "rahul@example.com", "#cu-phone": "+91 98765 43210", "#cu-city": "Delhi"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Rahul Sharma?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="active">
+                <td><div class="user-cell"><span class="avatar bg-success-subtle text-success-emphasis">PV</span><div><span class="name">Priya Verma</span><small>priya@example.com</small></div></div></td>
+                <td>+91 91234 56789</td><td>Mumbai</td><td>11</td><td class="fw-medium">₹19,640</td>
+                <td><span class="badge badge-soft-success">Active</span></td><td class="text-muted" data-sort-value="2025-03-03">3 Mar 2025</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Priya Verma" data-bs-toggle="modal" data-bs-target="#customerModal" data-modal-title="Edit Customer" data-modal-submit="Save Changes" data-modal-toast="Customer updated" data-modal-fill='{"#cu-first": "Priya", "#cu-last": "Verma", "#cu-email": "priya@example.com", "#cu-phone": "+91 91234 56789", "#cu-city": "Mumbai"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Priya Verma?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="active">
+                <td><div class="user-cell"><span class="avatar bg-warning-subtle text-warning-emphasis">AP</span><div><span class="name">Amit Patel</span><small>amit@example.com</small></div></div></td>
+                <td>+91 99887 76655</td><td>Ahmedabad</td><td>37</td><td class="fw-medium">₹1,12,900</td>
+                <td><span class="badge badge-soft-success">Active</span></td><td class="text-muted" data-sort-value="2024-08-21">21 Aug 2024</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Amit Patel" data-bs-toggle="modal" data-bs-target="#customerModal" data-modal-title="Edit Customer" data-modal-submit="Save Changes" data-modal-toast="Customer updated" data-modal-fill='{"#cu-first": "Amit", "#cu-last": "Patel", "#cu-email": "amit@example.com", "#cu-phone": "+91 99887 76655", "#cu-city": "Ahmedabad"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Amit Patel?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="blocked">
+                <td><div class="user-cell"><span class="avatar bg-danger-subtle text-danger-emphasis">NG</span><div><span class="name">Neha Gupta</span><small>neha@example.com</small></div></div></td>
+                <td>+91 90000 11122</td><td>Jaipur</td><td>2</td><td class="fw-medium">₹1,520</td>
+                <td><span class="badge badge-soft-danger">Blocked</span></td><td class="text-muted" data-sort-value="2026-10-08">8 Oct 2026</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Neha Gupta" data-bs-toggle="modal" data-bs-target="#customerModal" data-modal-title="Edit Customer" data-modal-submit="Save Changes" data-modal-toast="Customer updated" data-modal-fill='{"#cu-first": "Neha", "#cu-last": "Gupta", "#cu-email": "neha@example.com", "#cu-phone": "+91 90000 11122", "#cu-city": "Jaipur"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Neha Gupta?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="active">
+                <td><div class="user-cell"><span class="avatar bg-info-subtle text-info-emphasis">VS</span><div><span class="name">Vikram Singh</span><small>vikram@example.com</small></div></div></td>
+                <td>+91 98111 22233</td><td>Chandigarh</td><td>16</td><td class="fw-medium">₹27,300</td>
+                <td><span class="badge badge-soft-success">Active</span></td><td class="text-muted" data-sort-value="2025-05-15">15 May 2025</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Vikram Singh" data-bs-toggle="modal" data-bs-target="#customerModal" data-modal-title="Edit Customer" data-modal-submit="Save Changes" data-modal-toast="Customer updated" data-modal-fill='{"#cu-first": "Vikram", "#cu-last": "Singh", "#cu-email": "vikram@example.com", "#cu-phone": "+91 98111 22233", "#cu-city": "Chandigarh"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Vikram Singh?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="active">
+                <td><div class="user-cell"><span class="avatar">SK</span><div><span class="name">Sneha Kapoor</span><small>sneha@example.com</small></div></div></td>
+                <td>+91 97777 88899</td><td>Pune</td><td>8</td><td class="fw-medium">₹12,480</td>
+                <td><span class="badge badge-soft-success">Active</span></td><td class="text-muted" data-sort-value="2026-02-02">2 Feb 2026</td>
+                <td><div class="table-actions">
+                  <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Sneha Kapoor" data-bs-toggle="modal" data-bs-target="#customerModal" data-modal-title="Edit Customer" data-modal-submit="Save Changes" data-modal-toast="Customer updated" data-modal-fill='{"#cu-first": "Sneha", "#cu-last": "Kapoor", "#cu-email": "sneha@example.com", "#cu-phone": "+91 97777 88899", "#cu-city": "Pune"}'><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete Sneha Kapoor?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted small" data-table-info aria-live="polite"></span>
+          <nav aria-label="Customers pagination">
+            <ul class="pagination pagination-sm" data-table-pagination></ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+
+<!-- Add customer modal -->
+<div class="modal fade" id="customerModal" tabindex="-1" aria-labelledby="customerModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content needs-validation" novalidate data-demo-submit="Customer added">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="customerModalTitle">Add Customer</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="cu-first">First name</label>
+            <input class="form-control" id="cu-first" required>
+            <div class="invalid-feedback">Required.</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="cu-last">Last name</label>
+            <input class="form-control" id="cu-last">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="cu-email">Email</label>
+            <input class="form-control" id="cu-email" type="email" required>
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="cu-phone">Phone</label>
+            <input class="form-control" id="cu-phone" type="tel">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="cu-city">City</label>
+            <input class="form-control" id="cu-city">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Customer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+</body>
+</html>

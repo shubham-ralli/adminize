@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="orders">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Orders</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Orders</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-light" data-table-export="#ordersTable"><i class="bi bi-download"></i> Export</button>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addOrderModal"><i class="bi bi-plus-lg"></i> Add Order</button>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card h-100"><div class="card-body"><div><p class="stat-label">All Orders</p><div class="stat-value">1,284</div></div><span class="icon-box bg-primary-subtle text-primary"><i class="bi bi-bag"></i></span></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card h-100"><div class="card-body"><div><p class="stat-label">Pending</p><div class="stat-value">86</div></div><span class="icon-box bg-warning-subtle text-warning-emphasis"><i class="bi bi-hourglass-split"></i></span></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card h-100"><div class="card-body"><div><p class="stat-label">Shipped</p><div class="stat-value">214</div></div><span class="icon-box bg-info-subtle text-info-emphasis"><i class="bi bi-truck"></i></span></div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card stat-card h-100"><div class="card-body"><div><p class="stat-label">Cancelled</p><div class="stat-value">38</div></div><span class="icon-box bg-danger-subtle text-danger"><i class="bi bi-x-circle"></i></span></div></div>
+        </div>
+      </div>
+
+      <div class="card" id="ordersTable" data-table data-per-page="5" data-label="orders">
+        <div class="table-toolbar">
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search order or customer..." aria-label="Search orders">
+          </div>
+          <select class="form-select w-auto" data-table-filter="status" aria-label="Filter by status">
+            <option value="">All status</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="shipped">Shipped</option><option value="cancelled">Cancelled</option>
+          </select>
+          <select class="form-select w-auto" data-table-per-page aria-label="Rows per page">
+            <option value="5">5 / page</option><option value="10">10 / page</option><option value="25">25 / page</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th style="width: 1%"><input class="form-check-input" type="checkbox" data-check-all aria-label="Select all"></th>
+                <th data-sort>Order</th><th data-sort>Customer</th><th data-sort>Date</th><th data-sort>Items</th><th data-sort>Total</th><th>Payment</th><th data-sort>Status</th><th class="text-end" data-no-export>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="paid">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1042"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1042">#1042</a></td>
+                <td><div class="user-cell"><span class="avatar">RS</span><div><span class="name">Rahul Sharma</span><small>rahul@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-25">25 Nov 2026</td><td>3</td><td class="fw-medium">₹2,450</td><td>UPI</td>
+                <td><span class="badge badge-soft-success">Paid</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1042" class="btn btn-light btn-icon btn-sm" aria-label="View order #1042"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1042?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="pending">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1041"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1041">#1041</a></td>
+                <td><div class="user-cell"><span class="avatar bg-success-subtle text-success-emphasis">PV</span><div><span class="name">Priya Verma</span><small>priya@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-25">25 Nov 2026</td><td>1</td><td class="fw-medium">₹1,120</td><td>Card</td>
+                <td><span class="badge badge-soft-warning">Pending</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1041" class="btn btn-light btn-icon btn-sm" aria-label="View order #1041"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1041?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="shipped">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1040"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1040">#1040</a></td>
+                <td><div class="user-cell"><span class="avatar bg-warning-subtle text-warning-emphasis">AP</span><div><span class="name">Amit Patel</span><small>amit@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-24">24 Nov 2026</td><td>5</td><td class="fw-medium">₹5,800</td><td>COD</td>
+                <td><span class="badge badge-soft-info">Shipped</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1040" class="btn btn-light btn-icon btn-sm" aria-label="View order #1040"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1040?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="cancelled">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1039"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1039">#1039</a></td>
+                <td><div class="user-cell"><span class="avatar bg-danger-subtle text-danger-emphasis">NG</span><div><span class="name">Neha Gupta</span><small>neha@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-24">24 Nov 2026</td><td>2</td><td class="fw-medium">₹760</td><td>UPI</td>
+                <td><span class="badge badge-soft-danger">Cancelled</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1039" class="btn btn-light btn-icon btn-sm" aria-label="View order #1039"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1039?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="paid">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1038"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1038">#1038</a></td>
+                <td><div class="user-cell"><span class="avatar bg-info-subtle text-info-emphasis">VS</span><div><span class="name">Vikram Singh</span><small>vikram@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-23">23 Nov 2026</td><td>4</td><td class="fw-medium">₹3,300</td><td>Card</td>
+                <td><span class="badge badge-soft-success">Paid</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1038" class="btn btn-light btn-icon btn-sm" aria-label="View order #1038"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1038?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="shipped">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1037"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1037">#1037</a></td>
+                <td><div class="user-cell"><span class="avatar">SK</span><div><span class="name">Sneha Kapoor</span><small>sneha@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-23">23 Nov 2026</td><td>1</td><td class="fw-medium">₹1,999</td><td>UPI</td>
+                <td><span class="badge badge-soft-info">Shipped</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1037" class="btn btn-light btn-icon btn-sm" aria-label="View order #1037"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1037?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="paid">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1036"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1036">#1036</a></td>
+                <td><div class="user-cell"><span class="avatar bg-success-subtle text-success-emphasis">MJ</span><div><span class="name">Manish Joshi</span><small>manish@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-22">22 Nov 2026</td><td>6</td><td class="fw-medium">₹8,240</td><td>Card</td>
+                <td><span class="badge badge-soft-success">Paid</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1036" class="btn btn-light btn-icon btn-sm" aria-label="View order #1036"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1036?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr data-status="pending">
+                <td><input class="form-check-input" type="checkbox" aria-label="Select #1035"></td>
+                <td class="fw-medium"><a href="order-detail.html?id=1035">#1035</a></td>
+                <td><div class="user-cell"><span class="avatar bg-warning-subtle text-warning-emphasis">AR</span><div><span class="name">Anjali Rao</span><small>anjali@example.com</small></div></div></td>
+                <td class="text-muted" data-sort-value="2026-11-22">22 Nov 2026</td><td>2</td><td class="fw-medium">₹1,450</td><td>COD</td>
+                <td><span class="badge badge-soft-warning">Pending</span></td>
+                <td><div class="table-actions">
+                  <a href="order-detail.html?id=1035" class="btn btn-light btn-icon btn-sm" aria-label="View order #1035"><i class="bi bi-eye"></i></a>
+                  <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete order #1035?"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted small" data-table-info aria-live="polite"></span>
+          <nav aria-label="Orders pagination">
+            <ul class="pagination pagination-sm" data-table-pagination></ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<!-- Add order modal -->
+<div class="modal fade" id="addOrderModal" tabindex="-1" aria-labelledby="addOrderTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content needs-validation" novalidate data-demo-submit="Order created">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="addOrderTitle">Add Order</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label" for="o-customer">Customer</label>
+            <select class="form-select" id="o-customer" required>
+              <option value="">Choose customer...</option>
+              <option>Rahul Sharma</option><option>Priya Verma</option><option>Amit Patel</option><option>Neha Gupta</option>
+            </select>
+            <div class="invalid-feedback">Pick a customer.</div>
+          </div>
+          <div class="col-sm-8">
+            <label class="form-label" for="o-product">Product</label>
+            <select class="form-select" id="o-product" required>
+              <option value="">Choose product...</option>
+              <option>Wireless Headphones</option><option>Smart Watch Pro</option><option>Travel Backpack</option><option>Mechanical Keyboard</option>
+            </select>
+            <div class="invalid-feedback">Pick a product.</div>
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label" for="o-qty">Quantity</label>
+            <input class="form-control" id="o-qty" type="number" min="1" value="1" required>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="o-payment">Payment</label>
+            <select class="form-select" id="o-payment"><option>UPI</option><option>Card</option><option>COD</option></select>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="o-status">Status</label>
+            <select class="form-select" id="o-status"><option>Pending</option><option>Paid</option><option>Shipped</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+</body>
+</html>

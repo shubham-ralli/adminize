@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Product · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="product-add">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Add Product</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Add Product</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <form class="needs-validation" novalidate data-demo-submit="Product saved">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="card mb-4">
+              <div class="card-header"><h2 class="card-title">Basic Information</h2></div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="p-name">Product name</label>
+                    <input class="form-control" id="p-name" placeholder="e.g. Wireless Headphones" required>
+                    <div class="invalid-feedback">Product name is required.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="p-desc">Description</label>
+                    <textarea class="form-control" id="p-desc" rows="5" placeholder="Write a short description..."></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="p-cat">Category</label>
+                    <select class="form-select" id="p-cat" required>
+                      <option value="">Choose...</option>
+                      <option>Electronics</option><option>Fashion</option><option>Home</option>
+                    </select>
+                    <div class="invalid-feedback">Pick a category.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="p-brand">Brand</label>
+                    <input class="form-control" id="p-brand" placeholder="Brand name">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Pricing &amp; Stock</h2></div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="p-price">Price</label>
+                    <div class="input-group has-validation">
+                      <span class="input-group-text">₹</span>
+                      <input class="form-control" id="p-price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                      <div class="invalid-feedback">Enter a price.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="p-compare">Compare-at price</label>
+                    <div class="input-group">
+                      <span class="input-group-text">₹</span>
+                      <input class="form-control" id="p-compare" type="number" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="p-sku">SKU</label>
+                    <input class="form-control" id="p-sku" placeholder="SKU-0001">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="p-stock">Stock quantity</label>
+                    <input class="form-control" id="p-stock" type="number" min="0" value="0">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card mb-4">
+              <div class="card-header"><h2 class="card-title">Product Image</h2></div>
+              <div class="card-body">
+                <label class="dropzone" for="p-image">
+                  <i class="bi bi-cloud-arrow-up"></i>
+                  <span class="d-block fw-medium">Click to upload</span>
+                  <small>PNG or JPG, up to 2 MB</small>
+                </label>
+                <input class="visually-hidden" id="p-image" type="file" accept="image/png, image/jpeg">
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">Status</h2></div>
+              <div class="card-body">
+                <label class="form-label" for="p-status">Visibility</label>
+                <select class="form-select mb-3" id="p-status">
+                  <option>Published</option><option>Draft</option><option>Hidden</option>
+                </select>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" role="switch" id="p-featured">
+                  <label class="form-check-label" for="p-featured">Featured product</label>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="p-tax" checked>
+                  <label class="form-check-label" for="p-tax">Charge tax</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 d-flex justify-content-end gap-2">
+            <a href="products.html" class="btn btn-light">Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Save Product</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
