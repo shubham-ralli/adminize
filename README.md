@@ -2,9 +2,11 @@
 
 Created by **[Pixellize](https://pixellize.io)**.
 
+**[🔗 Live Preview](https://shubham-ralli.github.io/adminize/)**
+
 Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. No build step and no internet needed: every library and font is stored in the project. Open `index.html` in a browser.
 
-![Adminize dashboard in light mode](assets/screenshots/dashboard-light.png)
+[![Adminize dashboard in light mode](assets/screenshots/dashboard-light.png)](https://shubham-ralli.github.io/adminize/)
 
 <details>
 <summary>Dark mode</summary>
