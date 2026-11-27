@@ -55,7 +55,8 @@ To upgrade a library, download the new file from its official site / npm and rep
 Type in the topbar search (or press `/`) to find any page in the sidebar menu; Enter opens the first result. It searches the `menu` in `js/layout.js`, so new pages show up automatically.
 
 ## Customize
-- **Brand color:** in `css/style.css` change `--app-primary` and `--app-primary-rgb` (same color as `r, g, b`). Buttons, links, active menu, charts, pagination all follow.
+- **Brand color:** in `css/style.css` change `--app-primary` / `--app-primary-rgb` (buttons, chart, selection) and `--app-link` / `--app-link-rgb` (accent used as text: links, active icons). The dark theme has its own lighter pair so text stays readable. Surfaces stay neutral grey on purpose: the accent is used on a few things only.
+- **Money and order numbers:** add `class="num"` to show a figure in Geist Mono with aligned digits.
 - **Brand name / menu:** edit `brand` and the `menu` array in `js/layout.js`. For a submenu give the item `children: [{ page, href, text }, ...]` instead of `href`.
 - **Collapsed sidebar:** the "Collapse" button at the bottom of the sidebar shrinks it to icons. Hovering it then opens the full menu on top of the page without moving the content.
 - **New page:** copy `blank.html`, change `<title>`, `<body data-page="...">` and the page header. Add the page to `menu` with the same `page` value so its link highlights.
@@ -120,6 +121,7 @@ It bundles these open-source files (their licenses stay with them):
 | [Bootstrap Icons](https://icons.getbootstrap.com/) | 1.11.3 | MIT (header of `css/vendor/bootstrap-icons.min.css`) |
 | [Chart.js](https://www.chartjs.org/) | 4.4.1 | MIT (header of `js/vendor/chart.umd.min.js`) |
 | [Inter](https://rsms.me/inter/) font | variable (Fontsource 5.0.16) | SIL Open Font License 1.1 (`css/vendor/fonts/Inter-LICENSE.txt`) |
+| [Geist Mono](https://vercel.com/font) font | variable (Fontsource 5.3.0) | SIL Open Font License 1.1 (`css/vendor/fonts/GeistMono-LICENSE.txt`) |
 
 ---
 

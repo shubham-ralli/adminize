@@ -66,15 +66,17 @@
     </div>`;
   };
 
+  // data-bs-theme="dark" keeps the sidebar dark in both themes.
+  // Remove it to let the sidebar follow the page theme.
   const sidebar = (current) => `
-<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar" aria-label="Main menu">
+<aside class="sidebar offcanvas-lg offcanvas-start" data-bs-theme="dark" tabindex="-1" id="appSidebar" aria-label="Main menu">
   <div class="sidebar-inner">
     <div class="sidebar-header">
       <a href="index.html" class="brand">
         <span class="brand-logo"><i class="bi bi-lightning-charge-fill"></i></span>
         <span class="nav-text">${brand}</span>
       </a>
-      <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close menu"></button>
+      <button type="button" class="btn-close ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close menu"></button>
     </div>
     <nav class="sidebar-nav">
       ${menu.map((m, i) => m.label ? `<div class="sidebar-label">${m.label}</div>`
@@ -96,7 +98,7 @@
   </button>
   <form class="topbar-search d-none d-md-block" role="search">
     <i class="bi bi-search"></i>
-    <input class="form-control" type="search" placeholder="Search pages..." aria-label="Search pages"
+    <input class="form-control" type="search" placeholder="Search" aria-label="Search pages"
            autocomplete="off" aria-controls="searchResults">
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="dropdown-menu search-results" id="searchResults" hidden></div>
@@ -114,15 +116,15 @@
           <strong>Notifications</strong><button type="button" class="btn btn-link btn-sm p-0" data-mark-read>Mark all read</button>
         </div>
         <a class="dropdown-item notify-item" href="orders.html">
-          <span class="icon-box icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-cart"></i></span>
+          <span class="icon-box icon-box-sm"><i class="bi bi-cart"></i></span>
           <span><span class="d-block">New order #1042 received</span><small class="text-muted">2 min ago</small></span>
         </a>
         <a class="dropdown-item notify-item" href="customers.html">
-          <span class="icon-box icon-box-sm bg-success-subtle text-success"><i class="bi bi-person-plus"></i></span>
+          <span class="icon-box icon-box-sm"><i class="bi bi-person-plus"></i></span>
           <span><span class="d-block">New customer registered</span><small class="text-muted">1 hour ago</small></span>
         </a>
         <a class="dropdown-item notify-item" href="products.html">
-          <span class="icon-box icon-box-sm bg-warning-subtle text-warning-emphasis"><i class="bi bi-exclamation-triangle"></i></span>
+          <span class="icon-box icon-box-sm"><i class="bi bi-exclamation-triangle"></i></span>
           <span><span class="d-block">3 products low on stock</span><small class="text-muted">Today</small></span>
         </a>
       </div>
