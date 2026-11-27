@@ -20,12 +20,6 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Dashboard</h1>
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-              <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
-            </ol>
-          </nav>
         </div>
         <div class="page-actions">
           <select class="form-select w-auto" data-chart-range aria-label="Revenue chart range">
@@ -49,7 +43,6 @@
                 <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 12.5%</span>
                 <span class="stat-trend text-muted">vs last month</span>
               </div>
-              <span class="icon-box bg-primary-subtle text-primary"><i class="bi bi-currency-rupee"></i></span>
             </div>
           </div>
         </div>
@@ -62,7 +55,6 @@
                 <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 8.2%</span>
                 <span class="stat-trend text-muted">vs last month</span>
               </div>
-              <span class="icon-box bg-success-subtle text-success"><i class="bi bi-bag-check"></i></span>
             </div>
           </div>
         </div>
@@ -75,7 +67,6 @@
                 <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 4.1%</span>
                 <span class="stat-trend text-muted">vs last month</span>
               </div>
-              <span class="icon-box bg-warning-subtle text-warning-emphasis"><i class="bi bi-people"></i></span>
             </div>
           </div>
         </div>
@@ -85,10 +76,9 @@
               <div>
                 <p class="stat-label">Refunds</p>
                 <div class="stat-value">38</div>
-                <span class="stat-trend text-danger"><i class="bi bi-arrow-down-right"></i> 2.3%</span>
+                <span class="stat-trend text-success"><i class="bi bi-arrow-down-right"></i> 2.3% fewer</span>
                 <span class="stat-trend text-muted">vs last month</span>
               </div>
-              <span class="icon-box bg-danger-subtle text-danger"><i class="bi bi-arrow-counterclockwise"></i></span>
             </div>
           </div>
         </div>
@@ -109,9 +99,27 @@
         </div>
         <div class="col-xl-4">
           <div class="card h-100">
-            <div class="card-header"><h2 class="card-title">Sales by Category</h2></div>
-            <div class="card-body">
-              <div class="chart-box"><canvas id="categoryChart" aria-label="Sales by category donut chart" role="img"></canvas></div>
+            <div class="card-header"><h2 class="card-title">Sales by Category</h2><span class="text-muted small">This year</span></div>
+            <div class="card-body d-flex flex-column">
+              <ul class="rank-list">
+                <li>
+                  <div class="rank-head"><span class="rank-name">Electronics</span><span class="rank-share">42%</span><span class="num">₹1,79,970</span></div>
+                  <div class="rank-bar"><span class="is-lead" style="width: 42%"></span></div>
+                </li>
+                <li>
+                  <div class="rank-head"><span class="rank-name">Fashion</span><span class="rank-share">26%</span><span class="num">₹1,11,410</span></div>
+                  <div class="rank-bar"><span style="width: 26%"></span></div>
+                </li>
+                <li>
+                  <div class="rank-head"><span class="rank-name">Home</span><span class="rank-share">20%</span><span class="num">₹85,700</span></div>
+                  <div class="rank-bar"><span style="width: 20%"></span></div>
+                </li>
+                <li>
+                  <div class="rank-head"><span class="rank-name">Other</span><span class="rank-share">12%</span><span class="num">₹51,420</span></div>
+                  <div class="rank-bar"><span style="width: 12%"></span></div>
+                </li>
+              </ul>
+              <div class="rank-total mt-auto"><span>Total</span><span class="num">₹4,28,500</span></div>
             </div>
           </div>
         </div>
@@ -132,33 +140,33 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="fw-medium"><a href="order-detail.html?id=1042">#1042</a></td>
+                    <td class="num fw-medium"><a href="order-detail.html?id=1042">#1042</a></td>
                     <td><div class="user-cell"><span class="avatar avatar-sm">RS</span><span class="name">Rahul Sharma</span></div></td>
-                    <td class="text-muted">25 Nov 2026</td><td>₹2,450</td>
+                    <td class="text-muted">25 Nov 2026</td><td class="num">₹2,450</td>
                     <td><span class="badge badge-soft-success">Paid</span></td>
                   </tr>
                   <tr>
-                    <td class="fw-medium"><a href="order-detail.html?id=1041">#1041</a></td>
-                    <td><div class="user-cell"><span class="avatar avatar-sm bg-success-subtle text-success-emphasis">PV</span><span class="name">Priya Verma</span></div></td>
-                    <td class="text-muted">25 Nov 2026</td><td>₹1,120</td>
+                    <td class="num fw-medium"><a href="order-detail.html?id=1041">#1041</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm">PV</span><span class="name">Priya Verma</span></div></td>
+                    <td class="text-muted">25 Nov 2026</td><td class="num">₹1,120</td>
                     <td><span class="badge badge-soft-warning">Pending</span></td>
                   </tr>
                   <tr>
-                    <td class="fw-medium"><a href="order-detail.html?id=1040">#1040</a></td>
-                    <td><div class="user-cell"><span class="avatar avatar-sm bg-warning-subtle text-warning-emphasis">AP</span><span class="name">Amit Patel</span></div></td>
-                    <td class="text-muted">24 Nov 2026</td><td>₹5,800</td>
+                    <td class="num fw-medium"><a href="order-detail.html?id=1040">#1040</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm">AP</span><span class="name">Amit Patel</span></div></td>
+                    <td class="text-muted">24 Nov 2026</td><td class="num">₹5,800</td>
                     <td><span class="badge badge-soft-info">Shipped</span></td>
                   </tr>
                   <tr>
-                    <td class="fw-medium"><a href="order-detail.html?id=1039">#1039</a></td>
-                    <td><div class="user-cell"><span class="avatar avatar-sm bg-danger-subtle text-danger-emphasis">NG</span><span class="name">Neha Gupta</span></div></td>
-                    <td class="text-muted">24 Nov 2026</td><td>₹760</td>
+                    <td class="num fw-medium"><a href="order-detail.html?id=1039">#1039</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm">NG</span><span class="name">Neha Gupta</span></div></td>
+                    <td class="text-muted">24 Nov 2026</td><td class="num">₹760</td>
                     <td><span class="badge badge-soft-danger">Cancelled</span></td>
                   </tr>
                   <tr>
-                    <td class="fw-medium"><a href="order-detail.html?id=1038">#1038</a></td>
-                    <td><div class="user-cell"><span class="avatar avatar-sm bg-info-subtle text-info-emphasis">VS</span><span class="name">Vikram Singh</span></div></td>
-                    <td class="text-muted">23 Nov 2026</td><td>₹3,300</td>
+                    <td class="num fw-medium"><a href="order-detail.html?id=1038">#1038</a></td>
+                    <td><div class="user-cell"><span class="avatar avatar-sm">VS</span><span class="name">Vikram Singh</span></div></td>
+                    <td class="text-muted">23 Nov 2026</td><td class="num">₹3,300</td>
                     <td><span class="badge badge-soft-success">Paid</span></td>
                   </tr>
                 </tbody>
@@ -174,23 +182,23 @@
             <div class="card-body">
               <ul class="activity">
                 <li>
-                  <span class="icon-box icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-cart-plus"></i></span>
+                  <span class="icon-box icon-box-sm"><i class="bi bi-cart-plus"></i></span>
                   <div><div>New order <strong>#1042</strong> placed</div><small class="text-muted">2 min ago</small></div>
                 </li>
                 <li>
-                  <span class="icon-box icon-box-sm bg-success-subtle text-success"><i class="bi bi-person-plus"></i></span>
+                  <span class="icon-box icon-box-sm"><i class="bi bi-person-plus"></i></span>
                   <div><div>New customer registered</div><small class="text-muted">15 min ago</small></div>
                 </li>
                 <li>
-                  <span class="icon-box icon-box-sm bg-info-subtle text-info-emphasis"><i class="bi bi-truck"></i></span>
+                  <span class="icon-box icon-box-sm"><i class="bi bi-truck"></i></span>
                   <div><div>Order <strong>#1038</strong> shipped</div><small class="text-muted">1 hour ago</small></div>
                 </li>
                 <li>
-                  <span class="icon-box icon-box-sm bg-danger-subtle text-danger"><i class="bi bi-x-circle"></i></span>
+                  <span class="icon-box icon-box-sm"><i class="bi bi-x-circle"></i></span>
                   <div><div>Order <strong>#1031</strong> cancelled</div><small class="text-muted">3 hours ago</small></div>
                 </li>
                 <li>
-                  <span class="icon-box icon-box-sm bg-warning-subtle text-warning-emphasis"><i class="bi bi-star"></i></span>
+                  <span class="icon-box icon-box-sm"><i class="bi bi-star"></i></span>
                   <div><div>New 5-star review received</div><small class="text-muted">Yesterday</small></div>
                 </li>
               </ul>

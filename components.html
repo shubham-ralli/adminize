@@ -69,16 +69,16 @@
           <!-- Typography -->
           <section class="doc-section" id="typography">
             <h2>Typography</h2>
-            <p>Inter, 14px base. Use the classes, not inline sizes.</p>
+            <p>Inter for the interface, Geist Mono (<code>.num</code>) for money and order numbers only. Weights 400 and 500.</p>
             <div class="card">
               <div class="table-responsive">
                 <table class="table">
                   <thead><tr><th>Sample</th><th>Class</th><th>Size / weight</th></tr></thead>
                   <tbody>
-                    <tr><td><span class="page-title">Page title</span></td><td><code>.page-title</code></td><td class="text-muted">22px / 600</td></tr>
-                    <tr><td><span class="card-title">Card title</span></td><td><code>.card-title</code></td><td class="text-muted">16px / 600</td></tr>
-                    <tr><td><span class="stat-value">₹4,28,500</span></td><td><code>.stat-value</code></td><td class="text-muted">26px / 700</td></tr>
-                    <tr><td><span class="text-label">Section label</span></td><td><code>.text-label</code></td><td class="text-muted">12px / 600 uppercase</td></tr>
+                    <tr><td><span class="page-title">Page title</span></td><td><code>.page-title</code></td><td class="text-muted">28px / 500</td></tr>
+                    <tr><td><span class="card-title">Card title</span></td><td><code>.card-title</code></td><td class="text-muted">16px / 500</td></tr>
+                    <tr><td class="num"><span class="stat-value">₹4,28,500</span></td><td><code>.stat-value</code></td><td class="text-muted">28px / 500, Geist Mono</td></tr>
+                    <tr><td><span class="text-label">Section label</span></td><td><code>.text-label</code></td><td class="text-muted">12px / 500</td></tr>
                     <tr><td>Body text for paragraphs and cells.</td><td><code>body</code></td><td class="text-muted">14px / 400</td></tr>
                     <tr><td><small class="text-muted">Meta text, timestamps, help text.</small></td><td><code>small.text-muted</code></td><td class="text-muted">12px</td></tr>
                   </tbody>
@@ -153,14 +153,14 @@
               <div class="card-header"><h3 class="card-title">Avatars</h3></div>
               <div class="card-body demo" data-demo>
                 <span class="avatar avatar-sm">AK</span>
-                <span class="avatar bg-success-subtle text-success-emphasis">PV</span>
-                <span class="avatar avatar-lg bg-warning-subtle text-warning-emphasis">AP</span>
-                <span class="avatar avatar-xl bg-danger-subtle text-danger-emphasis">NG</span>
+                <span class="avatar">PV</span>
+                <span class="avatar avatar-lg">AP</span>
+                <span class="avatar avatar-xl">NG</span>
                 <div class="avatar-group">
                   <span class="avatar">RS</span>
-                  <span class="avatar bg-success-subtle text-success-emphasis">PV</span>
-                  <span class="avatar bg-info-subtle text-info-emphasis">VS</span>
-                  <span class="avatar bg-secondary-subtle text-secondary-emphasis">+5</span>
+                  <span class="avatar">PV</span>
+                  <span class="avatar">VS</span>
+                  <span class="avatar">+5</span>
                 </div>
                 <div class="user-cell">
                   <span class="avatar">RS</span>
@@ -187,7 +187,6 @@
                           <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 8.2%</span>
                           <span class="stat-trend text-muted">vs last month</span>
                         </div>
-                        <span class="icon-box bg-success-subtle text-success"><i class="bi bi-bag-check"></i></span>
                       </div>
                     </div>
                   </div>
@@ -213,7 +212,7 @@
                   <div class="card-header"><h3 class="card-title">Empty state</h3></div>
                   <div class="card-body" data-demo>
                     <div class="empty-state">
-                      <span class="icon-box bg-primary-subtle text-primary"><i class="bi bi-inbox"></i></span>
+                      <span class="icon-box"><i class="bi bi-inbox"></i></span>
                       <h4 class="card-title mb-1">No orders yet</h4>
                       <p class="text-muted mb-3">When customers place orders they will show up here.</p>
                       <button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Create Order</button>
@@ -406,19 +405,19 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2001</td><td>Rahul Sharma</td><td>₹2,450</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2001?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2002</td><td>Priya Verma</td><td>₹1,120</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2002?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2003</td><td>Amit Patel</td><td>₹5,800</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2003?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="cancelled"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2004</td><td>Neha Gupta</td><td>₹760</td><td><span class="badge badge-soft-danger">Cancelled</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2004?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2005</td><td>Vikram Singh</td><td>₹3,300</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2005?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2006</td><td>Sneha Kapoor</td><td>₹1,999</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2006?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2007</td><td>Manish Joshi</td><td>₹8,240</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2007?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2008</td><td>Anjali Rao</td><td>₹1,450</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2008?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2009</td><td>Karan Shah</td><td>₹4,100</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2009?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="cancelled"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2010</td><td>Riya Iyer</td><td>₹990</td><td><span class="badge badge-soft-danger">Cancelled</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2010?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2011</td><td>Dev Malhotra</td><td>₹6,350</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2011?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2012</td><td>Meera Das</td><td>₹2,780</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2012?"><i class="bi bi-trash"></i></button></div></td></tr>
-                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="fw-medium">INV-2013</td><td>Arjun Kumar</td><td>₹1,640</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2013?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2001</td><td>Rahul Sharma</td><td class="num">₹2,450</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2001?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2002</td><td>Priya Verma</td><td class="num">₹1,120</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2002?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2003</td><td>Amit Patel</td><td class="num">₹5,800</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2003?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="cancelled"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2004</td><td>Neha Gupta</td><td class="num">₹760</td><td><span class="badge badge-soft-danger">Cancelled</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2004?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2005</td><td>Vikram Singh</td><td class="num">₹3,300</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2005?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2006</td><td>Sneha Kapoor</td><td class="num">₹1,999</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2006?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2007</td><td>Manish Joshi</td><td class="num">₹8,240</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2007?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2008</td><td>Anjali Rao</td><td class="num">₹1,450</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2008?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2009</td><td>Karan Shah</td><td class="num">₹4,100</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2009?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="cancelled"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2010</td><td>Riya Iyer</td><td class="num">₹990</td><td><span class="badge badge-soft-danger">Cancelled</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2010?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2011</td><td>Dev Malhotra</td><td class="num">₹6,350</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2011?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="paid"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2012</td><td>Meera Das</td><td class="num">₹2,780</td><td><span class="badge badge-soft-success">Paid</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2012?"><i class="bi bi-trash"></i></button></div></td></tr>
+                    <tr data-status="pending"><td><input class="form-check-input" type="checkbox" aria-label="Select"></td><td class="num fw-medium">INV-2013</td><td>Arjun Kumar</td><td class="num">₹1,640</td><td><span class="badge badge-soft-warning">Pending</span></td><td><div class="table-actions"><button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete" data-confirm="Delete INV-2013?"><i class="bi bi-trash"></i></button></div></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -443,15 +442,15 @@
                 <table class="table table-hover">
                   <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
                   <tbody>
-                    <tr data-category="electronics"><td class="fw-medium">Wireless Headphones</td><td>Electronics</td><td>₹2,999</td><td>124</td></tr>
-                    <tr data-category="electronics"><td class="fw-medium">Smart Watch Pro</td><td>Electronics</td><td>₹5,499</td><td>6</td></tr>
-                    <tr data-category="fashion"><td class="fw-medium">Travel Backpack</td><td>Fashion</td><td>₹1,799</td><td>58</td></tr>
-                    <tr data-category="home"><td class="fw-medium">Desk Lamp LED</td><td>Home</td><td>₹899</td><td>0</td></tr>
-                    <tr data-category="electronics"><td class="fw-medium">Mirrorless Camera</td><td>Electronics</td><td>₹54,990</td><td>12</td></tr>
-                    <tr data-category="home"><td class="fw-medium">Ceramic Mug Set</td><td>Home</td><td>₹649</td><td>40</td></tr>
-                    <tr data-category="fashion"><td class="fw-medium">Classic Sunglasses</td><td>Fashion</td><td>₹1,299</td><td>77</td></tr>
-                    <tr data-category="electronics"><td class="fw-medium">Mechanical Keyboard</td><td>Electronics</td><td>₹4,250</td><td>33</td></tr>
-                    <tr data-category="fashion"><td class="fw-medium">Leather Wallet</td><td>Fashion</td><td>₹999</td><td>91</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Wireless Headphones</td><td>Electronics</td><td class="num">₹2,999</td><td>124</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Smart Watch Pro</td><td>Electronics</td><td class="num">₹5,499</td><td>6</td></tr>
+                    <tr data-category="fashion"><td class="fw-medium">Travel Backpack</td><td>Fashion</td><td class="num">₹1,799</td><td>58</td></tr>
+                    <tr data-category="home"><td class="fw-medium">Desk Lamp LED</td><td>Home</td><td class="num">₹899</td><td>0</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Mirrorless Camera</td><td>Electronics</td><td class="num">₹54,990</td><td>12</td></tr>
+                    <tr data-category="home"><td class="fw-medium">Ceramic Mug Set</td><td>Home</td><td class="num">₹649</td><td>40</td></tr>
+                    <tr data-category="fashion"><td class="fw-medium">Classic Sunglasses</td><td>Fashion</td><td class="num">₹1,299</td><td>77</td></tr>
+                    <tr data-category="electronics"><td class="fw-medium">Mechanical Keyboard</td><td>Electronics</td><td class="num">₹4,250</td><td>33</td></tr>
+                    <tr data-category="fashion"><td class="fw-medium">Leather Wallet</td><td>Fashion</td><td class="num">₹999</td><td>91</td></tr>
                   </tbody>
                 </table>
               </div>

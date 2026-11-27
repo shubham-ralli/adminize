@@ -35,6 +35,7 @@
     charts.forEach((c) => c.destroy());
     const primary = css('--app-primary');
     const muted = css('--app-muted');
+    const surface = css('--app-surface');
 
     Chart.defaults.color = muted;
     Chart.defaults.borderColor = css('--app-border');
@@ -43,6 +44,11 @@
     const range = rangeData();
     const caption = document.querySelector('[data-chart-caption]');
     if (caption) caption.textContent = range.caption;
+
+    // Only the latest point is marked: the number the owner checks first
+    const last = range.current.length - 1;
+    const marker = (size) => range.current.map((_, i) => (i === last ? size : 0));
+    const mono = { family: css('--app-mono'), size: 11 };
 
     charts = [
       new Chart(document.getElementById('revenueChart'), {
@@ -54,20 +60,25 @@
               label: 'This period',
               data: range.current,
               borderColor: primary,
-              backgroundColor: `rgba(${css('--app-primary-rgb')}, .12)`,
+              backgroundColor: `rgba(${css('--app-primary-rgb')}, .06)`,
               fill: true,
-              tension: 0.4,
-              pointRadius: 0,
-              borderWidth: 2
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: marker(4),
+              pointHoverRadius: 4,
+              pointBackgroundColor: primary,
+              pointBorderColor: surface,
+              pointBorderWidth: 2
             },
             {
               label: 'Previous period',
               data: range.previous,
               borderColor: muted,
               borderDash: [4, 4],
-              tension: 0.4,
+              tension: 0.35,
+              borderWidth: 1.5,
               pointRadius: 0,
-              borderWidth: 2
+              pointHoverRadius: 3
             }
           ]
         },
@@ -75,27 +86,17 @@
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
           // Line markers: with point styles the dashed series' legend item did not show
-          plugins: { legend: { align: 'end', labels: { boxWidth: 14, boxHeight: 2 } } },
+          plugins: {
+            legend: { align: 'end', labels: { boxWidth: 14, boxHeight: 2, color: css('--app-text-2') } },
+            tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ₹${c.parsed.y}k` } }
+          },
           scales: {
-            x: { grid: { display: false } },
-            y: { ticks: { callback: (v) => '₹' + v + 'k' } }
+            x: { grid: { display: false }, border: { display: false }, ticks: { font: mono } },
+            y: {
+              border: { display: false },
+              ticks: { font: mono, maxTicksLimit: 5, callback: (v) => '₹' + v + 'k' }
+            }
           }
-        }
-      }),
-      new Chart(document.getElementById('categoryChart'), {
-        type: 'doughnut',
-        data: {
-          labels: ['Electronics', 'Fashion', 'Home', 'Other'],
-          datasets: [{
-            data: [42, 26, 20, 12],
-            backgroundColor: [primary, css('--bs-success'), css('--bs-warning'), muted],
-            borderWidth: 0
-          }]
-        },
-        options: {
-          maintainAspectRatio: false,
-          cutout: '72%',
-          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } }
         }
       })
     ];
