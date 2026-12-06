@@ -43,6 +43,7 @@
       { page: 'login',    href: 'login.html',    text: 'Login' },
       { page: 'register', href: 'register.html', text: 'Register' },
       { page: 'forgot-password', href: 'forgot-password.html', text: 'Forgot Password' },
+      { page: 'verify-otp', href: 'verify-otp.html', text: 'OTP Verification' },
       { page: '404',      href: '404.html',      text: 'Error 404' }
     ] }
   ];

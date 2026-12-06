@@ -15,6 +15,9 @@
    data-print                     button: print the page
    data-demo-file                 <input type="file">: toast with the file name
    data-mark-read                 button: clear unread notifications
+   data-otp                       wrapper of one-digit inputs: auto-advance,
+                                  backspace, arrow keys, paste / SMS autofill
+   data-resend="30"               button: countdown before a code can be resent
    Modal reuse (Add / Edit with one modal), on the button that opens it:
      data-modal-title="Edit Customer"  data-modal-submit="Save Changes"
      data-modal-toast="Customer updated"
@@ -167,6 +170,61 @@
     }
   });
 
+  // OTP code inputs (one digit per box)
+  const otpInputs = (el) => [...el.closest('[data-otp]').querySelectorAll('input')];
+  document.addEventListener('focusin', (e) => {
+    if (e.target.closest('[data-otp] input')) e.target.select();   // typing replaces the digit
+  });
+  document.addEventListener('input', (e) => {
+    if (!e.target.closest('[data-otp] input')) return;
+    const inputs = otpInputs(e.target);
+    const i = inputs.indexOf(e.target);
+    const digits = e.target.value.replace(/\D/g, '');
+    // A full code pasted or autofilled into one box spreads across the boxes
+    digits.split('').slice(0, inputs.length - i).forEach((d, k) => { inputs[i + k].value = d; });
+    if (!digits) e.target.value = '';
+    const next = inputs[Math.min(i + digits.length, inputs.length - 1)];
+    if (digits) next.focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!e.target.closest('[data-otp] input')) return;
+    const inputs = otpInputs(e.target);
+    const i = inputs.indexOf(e.target);
+    if (e.key === 'Backspace' && !e.target.value && i > 0) {
+      e.preventDefault();
+      inputs[i - 1].value = '';
+      inputs[i - 1].focus();
+    }
+    if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); inputs[i - 1].focus(); }
+    if (e.key === 'ArrowRight' && i < inputs.length - 1) { e.preventDefault(); inputs[i + 1].focus(); }
+  });
+
+  // Resend countdown
+  const countdown = (btn) => {
+    btn.dataset.label ??= btn.textContent;
+    let left = Number(btn.dataset.resend) || 30;
+    btn.disabled = true;
+    btn.textContent = `Resend in ${left}s`;
+    clearInterval(btn.timer);
+    btn.timer = setInterval(() => {
+      left -= 1;
+      if (left > 0) {
+        btn.textContent = `Resend in ${left}s`;
+      } else {
+        clearInterval(btn.timer);
+        btn.disabled = false;
+        btn.textContent = btn.dataset.label;
+      }
+    }, 1000);
+  };
+  on('[data-resend]', (btn) => {
+    // Demo only: replace with your "send code" API call
+    document.querySelectorAll('[data-otp] input').forEach((input) => { input.value = ''; });
+    document.querySelector('[data-otp] input')?.focus();
+    showToast('A new code has been sent');
+    countdown(btn);
+  });
+
   // Clipboard
   window.copyText = async (text, message = 'Copied') => {
     try {
@@ -206,6 +264,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     syncThemeIcon();
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+    // The code was just sent, so the resend button starts on its timer
+    document.querySelectorAll('[data-resend]').forEach(countdown);
 
     // orders.html#addOrderModal opens that modal
     const target = /^#[\w-]+$/.test(location.hash) && document.querySelector(`${location.hash}.modal`);

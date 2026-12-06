@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Code · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body>
+<main class="auth">
+  <button class="btn btn-light btn-icon auth-theme" type="button" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <a href="index.html" class="brand"><span class="brand-logo"><i class="bi bi-lightning-charge-fill"></i></span> Adminize</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <span class="icon-box mb-3"><i class="bi bi-phone"></i></span>
+        <h1 class="h4 mb-1">Enter verification code</h1>
+        <p class="text-muted mb-4">
+          We sent a 6-digit code to <span class="num text-body text-nowrap">+91 98••• ••210</span>.
+          <a href="login.html">Change</a>
+        </p>
+
+        <!-- Demo: any 6 digits go to the dashboard. Point action to your verify endpoint. -->
+        <form class="needs-validation" action="index.html" novalidate>
+          <fieldset class="mb-2">
+            <legend class="form-label">Verification code</legend>
+            <div class="otp-inputs" data-otp>
+              <input class="form-control num" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1 of 6" required>
+              <input class="form-control num" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="off" aria-label="Digit 2 of 6" required>
+              <input class="form-control num" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="off" aria-label="Digit 3 of 6" required>
+              <input class="form-control num" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="off" aria-label="Digit 4 of 6" required>
+              <input class="form-control num" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="off" aria-label="Digit 5 of 6" required>
+              <input class="form-control num" type="text" inputmode="numeric" pattern="[0-9]" autocomplete="off" aria-label="Digit 6 of 6" required>
+            </div>
+            <div class="invalid-feedback">Enter all 6 digits.</div>
+          </fieldset>
+          <p class="text-muted small mb-4">The code expires in 10 minutes.</p>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100">Verify</button>
+        </form>
+
+        <div class="text-center mt-4">
+          <span class="text-muted">Didn't get it?</span>
+          <button type="button" class="btn btn-link p-0 align-baseline" data-resend="30">Resend code</button>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-muted mt-4 mb-0"><a href="login.html" class="fw-medium"><i class="bi bi-arrow-left"></i> Back to sign in</a></p>
+  </div>
+</main>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

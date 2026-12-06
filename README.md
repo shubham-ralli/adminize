@@ -29,7 +29,7 @@ Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. 
 | `profile.html` | Profile with activity and edit tabs |
 | `components.html` | UI kit: every color, button, badge, form and table style |
 | `blank.html` | Starter for new pages |
-| `login.html`, `register.html`, `forgot-password.html`, `404.html` | Pages without sidebar |
+| `login.html`, `register.html`, `forgot-password.html`, `verify-otp.html`, `404.html` | Pages without sidebar (`verify-otp.html`: 6-digit code with paste, autofill and resend timer) |
 
 ## Files
 ```
@@ -82,6 +82,8 @@ Type in the topbar search (or press `/`) to find any page in the sidebar menu; E
 | `data-demo-file` on `<input type="file">` | Toast with the chosen file name |
 | `data-modal-title`, `data-modal-submit`, `data-modal-toast`, `data-modal-fill='{"#id":"value"}'` | On the button that opens a modal: reuse one modal for Add and Edit |
 | `page.html#modalId` | Opens that modal when the page loads |
+| `data-otp` on a wrapper of one-digit inputs | Moves to the next box as you type, Backspace goes back, a pasted or SMS-autofilled code fills all boxes |
+| `data-resend="30"` | Button counts down 30s before a code can be resent |
 | `showToast("msg", "success")`, `copyText("text")` | From your own code |
 
 ## Tables: search + pagination (`js/table.js`)

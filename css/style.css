@@ -930,3 +930,17 @@ th[aria-sort="descending"] .th-sort i { opacity: 1; }
 .rank-bar > span { display: block; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--app-text-2) 45%, transparent); }
 .rank-bar > .is-lead { background: var(--app-primary); }
 .rank-total { display: flex; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--app-border); color: var(--app-text-2); }
+
+/* OTP code: one box per digit */
+.otp-inputs { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+.otp-inputs .form-control {
+  height: 52px;
+  padding: 0;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.was-validated .otp-inputs:has(:invalid) ~ .invalid-feedback { display: block; }
+fieldset > legend.form-label { float: none; width: auto; margin-bottom: .375rem; font-size: .8125rem; font-weight: 500; }
+/* Text-style buttons (btn-link p-0) do not need the 38px control height */
+.btn.p-0 { min-height: 0; }
