@@ -1,10 +1,12 @@
-# Adminize: Bootstrap 5 Admin Template
+# Adminize: Free Admin Dashboard Template
 
 Created by **[Pixellize](https://pixellize.io)**.
 
-**[🔗 Live Preview](https://shubham-ralli.github.io/adminize/)**
+[![Live Preview](https://img.shields.io/badge/Live%20Preview-2457d6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://shubham-ralli.github.io/adminize/)
+[![MIT License](https://img.shields.io/badge/License-MIT-171717?style=for-the-badge)](LICENSE)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/ncp/payment/3PFN6YLD8MX3N)
 
-Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. No build step and no internet needed: every library and font is stored in the project. Open `index.html` in a browser.
+A multi-page admin panel template with 42 ready pages. Plain HTML, CSS, Bootstrap 5.3 and vanilla JavaScript: no npm, no build step and no internet needed, because every library, font, image and video is stored in the project. Open `index.html` in a browser and it runs.
 
 [![Adminize dashboard in light mode](assets/screenshots/dashboard-light.png)](https://shubham-ralli.github.io/adminize/)
 
@@ -15,88 +17,112 @@ Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. 
 
 </details>
 
-## Pages
-| File | Page |
+## Screenshots
+
+| | |
 |---|---|
-| `index.html` | Dashboard (stats, charts, recent orders, activity) |
-| `orders.html` | Orders table: search, filter, sort, pagination, CSV export, Add Order modal |
-| `order-detail.html` | Order details + printable invoice (`?id=1042`) |
-| `products.html` | Product grid with search, category filter, sort, pagination |
-| `product-add.html` | Add / edit product form with validation |
-| `customers.html` | Customers table + one modal for Add and Edit |
-| `users.html` | Roles + team members + invite modal |
-| `settings.html` | General / Notifications / Security tabs |
-| `profile.html` | Profile with activity and edit tabs |
-| UI Elements (21 pages) | `alerts`, `avatars`, `badges`, `breadcrumb`, `buttons`, `cards`, `carousel`, `dialogs`, `dropdowns`, `images`, `links`, `list`, `notifications`, `pagination`, `popovers`, `progress-bar`, `ribbons`, `spinners`, `tabs`, `tooltips`, `videos` `.html`. Every demo card has a **Code** button to copy its HTML |
-| `faq.html` | FAQ in three styles: spaced accordion with search, two-column accordion, open answers with a contact box |
-| `pricing-tables.html` | Pricing: plans with a monthly/yearly switch, one-time licenses, compact four-plan row |
-| `basic-tables.html` | Static tables in five styles: default, hover with actions, striped compact, without header, bordered |
-| `data-tables.html` | Three data tables: search, sortable columns, rows per page, filters, selection, actions, CSV download |
-| `form-elements.html` | Every form control: inputs, selects, searchable select, textarea, states, input groups, file, checkbox/radio, switches, drag & drop zone |
-| `form-layout.html` | Form layouts: basic, with icons, contact form, sectioned form with option cards |
-| `blank.html` | Starter for new pages |
-| `login.html`, `register.html`, `forgot-password.html`, `verify-otp.html`, `404.html` | Pages without sidebar (`verify-otp.html`: 6-digit code with paste, autofill and resend timer) |
+| [![Orders](assets/images/screen-orders.jpg)](https://shubham-ralli.github.io/adminize/orders.html)<br>**Orders**: search, filters, sorting, CSV export | [![Data tables](assets/images/screen-data-tables.jpg)](https://shubham-ralli.github.io/adminize/data-tables.html)<br>**Data tables** (dark mode): three independent tables |
+| [![Products](assets/images/screen-products.jpg)](https://shubham-ralli.github.io/adminize/products.html)<br>**Products**: card grid with search and sort | [![Pricing](assets/images/screen-pricing-tables.jpg)](https://shubham-ralli.github.io/adminize/pricing-tables.html)<br>**Pricing**: monthly / yearly switch |
+| [![Form layout](assets/images/screen-form-layout.jpg)](https://shubham-ralli.github.io/adminize/form-layout.html)<br>**Form layout** (dark mode): validation, sectioned form | [![UI Elements](assets/images/screen-buttons.jpg)](https://shubham-ralli.github.io/adminize/buttons.html)<br>**UI Elements**: 21 pages, copy any demo's HTML |
+
+## Features
+
+- **42 pages**: dashboard, orders, products, customers, users, settings, profile, forms, tables, pricing, FAQ, 21 UI element pages, sign-in pages and a 404 page.
+- **Light and dark mode**, remembered per visitor; the first visit follows the system setting.
+- **Sidebar** with submenus, a collapsed icon-only mode that opens on hover, and a slide-out menu on phones.
+- **Data tables** with live search, filters, sortable columns, rows per page, pagination and CSV export, any number per page.
+- **Forms** with validation, input groups, OTP code boxes, drag & drop upload and password match.
+- **Topbar search** that finds any page in the menu (press `/`).
+- **Design tokens**: change the brand color in one place and the whole template follows.
+- **Works offline**: Bootstrap, icons, Chart.js, Inter and Geist Mono fonts are all local.
+- **Accessible basics**: labels on every control, keyboard focus rings, `aria` on icon buttons, reduced-motion support.
+
+## Quick start
+
+```bash
+git clone https://github.com/shubham-ralli/adminize.git
+cd adminize
+open index.html
+```
+
+Or download the ZIP from GitHub and double-click `index.html`. For live reload while you edit, open the folder in VS Code and use the Live Server extension.
+
+## Pages
+
+| Section | Pages |
+|---|---|
+| **Main** | `index.html` dashboard (stats, revenue chart with range switch, category ranking, recent orders, activity) · `orders.html` · `order-detail.html` (printable invoice, `?id=1042`) · `products.html` · `product-add.html` · `customers.html` |
+| **Admin** | `users.html` (roles, team, invite) · `settings.html` (general, notifications, security) · `profile.html` |
+| **UI Elements** | `alerts` · `avatars` · `badges` · `breadcrumb` · `buttons` · `cards` · `carousel` · `dialogs` · `dropdowns` · `images` · `links` · `list` · `notifications` · `pagination` · `popovers` · `progress-bar` · `ribbons` · `spinners` · `tabs` · `tooltips` · `videos` (`.html`) |
+| **Forms** | `form-elements.html` (every control and state) · `form-layout.html` (basic, with icons, contact, sectioned) |
+| **Tables** | `basic-tables.html` (five static styles) · `data-tables.html` (search, sort, filter, pages, CSV) |
+| **Pages** | `pricing-tables.html` · `faq.html` (searchable) · `404.html` · `blank.html` (starter for new pages) |
+| **Authentication** | `login.html` · `register.html` · `forgot-password.html` · `verify-otp.html` (6-digit code, paste / SMS autofill, resend timer) |
+
+All data is sample data and every form is a demo: there is no backend. Each place where you connect your own API is marked in the code.
 
 ## Files
+
 ```
-css/style.css     all styling (tokens at the top)
-js/layout.js      shared sidebar, topbar, footer + saved theme
-js/app.js         dark mode, sidebar collapse, delete confirm, toasts, validation
-js/dashboard.js   Chart.js charts (dashboard only)
-js/table.js       live search, filters, pagination for tables (TableKit)
-js/code-preview.js  "Code" buttons on the UI Elements pages
+index.html, orders.html, ...   one HTML file per page
+css/style.css                  all styling (design tokens at the top)
+js/layout.js                   shared sidebar, topbar, footer, menu and topbar search
+js/app.js                      dark mode, sidebar, toasts, modals, validation and other helpers
+js/table.js                    TableKit: search, filters, sorting, pagination, CSV export
+js/dashboard.js                dashboard charts (Chart.js)
+js/code-preview.js             "Code" buttons on the UI Elements pages
+assets/screenshots/            README images
+assets/images/, assets/video/  sample media used by the UI pages
 
-css/vendor/       third-party CSS (do not edit; override in css/style.css)
-  bootstrap.min.css           Bootstrap 5.3.3
-  bootstrap-icons.min.css     Bootstrap Icons 1.11.3
-  fonts/                      bootstrap-icons.woff2/.woff, Inter variable font (latin + latin-ext)
-js/vendor/
-  bootstrap.bundle.min.js     Bootstrap 5.3.3 (includes Popper)
-  chart.umd.min.js            Chart.js 4.4.1
+css/vendor/                    Bootstrap 5.3.3, Bootstrap Icons 1.11.3, fonts (do not edit)
+js/vendor/                     Bootstrap 5.3.3 bundle, Chart.js 4.4.1 (do not edit)
 ```
 
-To upgrade a library, download the new file from its official site / npm and replace the file in `vendor/` with the same name.
-
-## Topbar search
-Type in the topbar search (or press `/`) to find any page in the sidebar menu; Enter opens the first result. It searches the `menu` in `js/layout.js`, so new pages show up automatically.
+To upgrade a library, download the new file from its official site or npm and replace the file in `vendor/` with the same name.
 
 ## Customize
-- **Brand color:** in `css/style.css` change `--app-primary` / `--app-primary-rgb` (buttons, chart, selection) and `--app-link` / `--app-link-rgb` (accent used as text: links, active icons). The dark theme has its own lighter pair so text stays readable. Surfaces stay neutral grey on purpose: the accent is used on a few things only.
-- **Money and order numbers:** add `class="num"` to show a figure in Geist Mono with aligned digits.
-- **Brand name / menu:** edit `brand` and the `menu` array in `js/layout.js`. For a submenu give the item `children: [{ page, href, text }, ...]` instead of `href`.
-- **Collapsed sidebar:** the "Collapse" button at the bottom of the sidebar shrinks it to icons. Hovering it then opens the full menu on top of the page without moving the content.
-- **New page:** copy `blank.html`, change `<title>`, `<body data-page="...">` and the page header. Add the page to `menu` with the same `page` value so its link highlights.
-- **Dark mode colors:** the `[data-bs-theme="dark"]` block in `css/style.css`.
+
+- **Brand color:** in `css/style.css` change `--app-primary` / `--app-primary-rgb` (buttons, charts, selection) and `--app-link` / `--app-link-rgb` (accent used as text: links, active icons). The dark theme has its own lighter pair so text stays readable.
+- **Brand name and menu:** edit `brand` and the `menu` list in `js/layout.js`. For a submenu give an item `children: [{ page, href, text }, ...]` instead of `href`.
+- **New page:** copy `blank.html`, change `<title>`, `<body data-page="...">` and the page header, then add it to `menu` with the same `page` value so its link highlights.
+- **Sidebar:** it stays dark in both themes. Remove `data-bs-theme="dark"` from the sidebar in `js/layout.js` to let it follow the page theme.
+- **Money and IDs:** add `class="num"` to show a figure in Geist Mono with aligned digits.
+- **Dark mode colors:** the `[data-bs-theme="dark"]` block at the top of `css/style.css`.
 
 ## Design rules
-- One primary button per page (top-right of the page header).
-- Buttons: `btn-sm` 32px (tables), default 38px, `btn-lg` 46px (auth pages).
-- Status colors: Paid/Active = success, Pending = warning, Shipped = info, Cancelled/Blocked = danger, Draft = secondary (`badge badge-soft-*`).
-- Form buttons sit bottom-right: Cancel (`btn-light`) then Save (`btn-primary`).
+
+- One primary button per page, at the top right of the page header.
+- Buttons: `btn-sm` 32px (tables), default 38px, `btn-lg` 46px (sign-in pages).
+- Status colors: success = paid / active, warning = pending, info = shipped, danger = cancelled / failed, secondary = draft (`badge badge-soft-*`).
+- Form buttons sit at the bottom right: Cancel (`btn-light`), then Save (`btn-primary`).
 
 ## Helpers (`js/app.js`)
+
+Add these attributes in HTML; no extra JavaScript needed.
+
 | Attribute | What it does |
 |---|---|
-| `data-confirm="Delete X?"` | Confirm modal; on Delete removes the closest `tr` or `[data-item]` (replace with your API call) |
-| `data-check-all` | Header checkbox selects every row |
-| `data-toggle-password="#id"` | Show / hide password |
+| `data-theme-toggle` | Switches light / dark (remembered) |
+| `data-sidebar-collapse` | Icon-only sidebar (remembered) |
+| `data-confirm="Delete X?"` | Confirm dialog, then removes the closest `tr` or `[data-item]` (replace with your API call) |
+| `data-check-all` | Header checkbox selects the visible rows |
+| `data-toggle-password="#id"` | Show / hide a password |
 | `form.needs-validation` + `novalidate` | Bootstrap validation styles |
-| `form[data-demo-submit="Saved"]` | Stops real submit, shows a toast (remove when wiring a backend) |
-| `data-toast="msg"` | Toast on click (placeholder for actions without a backend) |
-| `data-copy="text"` | Copy text (empty = current page URL) |
-| `data-print` | Print the page (sidebar, topbar and buttons are hidden in print) |
-| `data-demo-file` on `<input type="file">` | Toast with the chosen file name |
-| `data-modal-title`, `data-modal-submit`, `data-modal-toast`, `data-modal-fill='{"#id":"value"}'` | On the button that opens a modal: reuse one modal for Add and Edit |
+| `form[data-demo-submit="Saved"]` | Stops the real submit and shows a toast (remove when you connect a backend) |
+| `data-toast="msg"` | Toast on click |
+| `data-copy="text"`, `data-copy-from="#id"` | Copy text or another field's value |
+| `data-print` | Print the page (sidebar, topbar and buttons are hidden) |
+| `data-modal-title`, `data-modal-submit`, `data-modal-toast`, `data-modal-fill='{"#id":"value"}'` | On the button that opens a modal: one modal for Add and Edit |
 | `page.html#modalId` | Opens that modal when the page loads |
-| `data-otp` on a wrapper of one-digit inputs | Moves to the next box as you type, Backspace goes back, a pasted or SMS-autofilled code fills all boxes |
-| `data-resend="30"` | Button counts down 30s before a code can be resent |
-| `data-copy-from="#id"` | Copies another field's value |
-| `data-card-number` | Formats a card number in groups of four |
-| `data-match="#password"` | Confirm field must equal the other field |
-| `data-dropzone` on `<label for="fileId">` | Drag & drop files onto a file input, shows the chosen names |
+| `data-otp`, `data-resend="30"` | One-digit code boxes with paste / autofill, resend countdown |
+| `data-card-number`, `data-match="#password"` | Card number in groups of four, confirm field must match |
+| `data-dropzone` on `<label for="fileId">` | Drag & drop files onto a file input |
+| `data-filter-items="#list .item"` | Live search over a list (FAQ) |
+| `data-billing` | Monthly / yearly price switch (pricing) |
 | `showToast("msg", "success")`, `copyText("text")` | From your own code |
 
-## Tables: search + pagination (`js/table.js`)
+## Tables (`js/table.js`)
+
 Load `js/table.js` after `js/app.js`, then wrap a table and its controls in `data-table`:
 
 ```html
@@ -106,23 +132,32 @@ Load `js/table.js` after `js/app.js`, then wrap a table and its controls in `dat
     <option value="">All</option><option value="paid">Paid</option>
   </select>
   <select class="form-select" data-table-per-page>...</select>
-  <table class="table">...</table>
+  <table class="table">
+    <thead><tr><th data-sort>Order</th><th data-sort>Date</th><th data-no-export>Actions</th></tr></thead>
+    <tbody>...</tbody>
+  </table>
   <span data-table-info></span>
   <ul class="pagination" data-table-pagination></ul>
+  <button class="btn btn-light" data-table-export>Export CSV</button>
 </div>
 ```
 
-- Any number of tables per page: each keeps its own search text, filters and page, and only reads controls inside its own wrapper.
-- Sorting: add `data-sort` to a `<th>` (click cycles A→Z, Z→A, off). Put `data-sort-value="2026-11-25"` on a cell when its text does not sort well (dates). Or a `<select data-table-sort>` with values like `price:asc` that sort by `data-price` on each row.
-- Export: a button with `data-table-export` inside the wrapper, or `data-table-export="#wrapperId"` anywhere, downloads the filtered rows as CSV. Add `data-no-export` to a `<th>` to leave that column out.
-- Card grids: put `data-table-body` on the element whose children are the cards (see `products.html`). Search, filters, sort select and pagination work the same.
-- Rows deleted with `data-confirm` (or added by your code) are picked up automatically.
-- JS API: `TableKit.get(el).search('text')`, `.goTo(2)`, `.sortBy('price', 'desc')`, `.exportCSV()`, `.refresh()`. A `table:change` event fires on the wrapper after each update.
-- Works on the rows already in the HTML. For thousands of rows, paginate on the server instead.
+- Any number of tables per page; each keeps its own search, filters, sort and page.
+- Sorting: `data-sort` on a `<th>` (A→Z, Z→A, off). Put `data-sort-value="2026-11-25"` on cells whose text does not sort well, like dates.
+- Card grids: put `data-table-body` on the element whose children are the cards (see `products.html`).
+- JS: `TableKit.get(el).search('text')`, `.goTo(2)`, `.sortBy('price', 'desc')`, `.exportCSV()`, `.refresh()`.
+- It works on rows already in the HTML. For thousands of rows, paginate on the server.
 
-The sample data and forms are static demos: there is no backend.
+## Support
+
+If Adminize saves you time, you can buy me a coffee. It keeps the free tools coming.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/ncp/payment/3PFN6YLD8MX3N)
+
+Found a bug or want a page added? [Open an issue](https://github.com/shubham-ralli/adminize/issues).
 
 ## License
+
 Adminize is released under the [MIT License](LICENSE): free for personal and commercial projects.
 
 It bundles these open-source files (their licenses stay with them):

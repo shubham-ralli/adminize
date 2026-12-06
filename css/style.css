@@ -1209,3 +1209,13 @@ fieldset > legend.form-label { float: none; width: auto; margin-bottom: .375rem;
 .ribbon-box .card-body { padding-right: 3.5rem; }
 /* Card header: a short note sits on the right, next to any buttons */
 .card-header > .card-title + .text-muted { margin-left: auto; }
+
+/* People who ask for less motion get instant changes instead of animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
