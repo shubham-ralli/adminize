@@ -38,6 +38,14 @@
     { label: 'Pages' },
     { page: 'profile',    href: 'profile.html',    icon: 'person-circle',      text: 'Profile' },
     { page: 'components', href: 'components.html', icon: 'palette',            text: 'UI Components' },
+    { icon: 'ui-checks', text: 'Forms', children: [
+      { page: 'form-elements', href: 'form-elements.html', text: 'Form Elements' },
+      { page: 'form-layout',   href: 'form-layout.html',   text: 'Form Layout' }
+    ] },
+    { icon: 'table', text: 'Tables', children: [
+      { page: 'basic-tables', href: 'basic-tables.html', text: 'Basic Tables' },
+      { page: 'data-tables',  href: 'data-tables.html',  text: 'Data Tables' }
+    ] },
     { page: 'blank',      href: 'blank.html',      icon: 'file-earmark',       text: 'Blank Page' },
     { icon: 'shield-lock', text: 'Authentication', children: [
       { page: 'login',    href: 'login.html',    text: 'Login' },

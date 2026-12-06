@@ -27,6 +27,10 @@ Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. 
 | `users.html` | Roles + team members + invite modal |
 | `settings.html` | General / Notifications / Security tabs |
 | `profile.html` | Profile with activity and edit tabs |
+| `basic-tables.html` | Static tables in five styles: default, hover with actions, striped compact, without header, bordered |
+| `data-tables.html` | Three data tables: search, sortable columns, rows per page, filters, selection, actions, CSV download |
+| `form-elements.html` | Every form control: inputs, selects, searchable select, textarea, states, input groups, file, checkbox/radio, switches, drag & drop zone |
+| `form-layout.html` | Form layouts: basic, with icons, contact form, sectioned form with option cards |
 | `components.html` | UI kit: every color, button, badge, form and table style |
 | `blank.html` | Starter for new pages |
 | `login.html`, `register.html`, `forgot-password.html`, `verify-otp.html`, `404.html` | Pages without sidebar (`verify-otp.html`: 6-digit code with paste, autofill and resend timer) |
@@ -84,6 +88,10 @@ Type in the topbar search (or press `/`) to find any page in the sidebar menu; E
 | `page.html#modalId` | Opens that modal when the page loads |
 | `data-otp` on a wrapper of one-digit inputs | Moves to the next box as you type, Backspace goes back, a pasted or SMS-autofilled code fills all boxes |
 | `data-resend="30"` | Button counts down 30s before a code can be resent |
+| `data-copy-from="#id"` | Copies another field's value |
+| `data-card-number` | Formats a card number in groups of four |
+| `data-match="#password"` | Confirm field must equal the other field |
+| `data-dropzone` on `<label for="fileId">` | Drag & drop files onto a file input, shows the chosen names |
 | `showToast("msg", "success")`, `copyText("text")` | From your own code |
 
 ## Tables: search + pagination (`js/table.js`)

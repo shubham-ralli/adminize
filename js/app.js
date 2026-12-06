@@ -18,6 +18,10 @@
    data-otp                       wrapper of one-digit inputs: auto-advance,
                                   backspace, arrow keys, paste / SMS autofill
    data-resend="30"               button: countdown before a code can be resent
+   data-copy-from="#id"           button: copy the value of another field
+   data-card-number               input: digits grouped in fours
+   data-match="#password"         input: must equal the other field (confirm)
+   data-dropzone (label for=id)   drag & drop files onto a file input
    Modal reuse (Add / Edit with one modal), on the button that opens it:
      data-modal-title="Edit Customer"  data-modal-submit="Save Changes"
      data-modal-toast="Customer updated"
@@ -125,6 +129,53 @@
   on('[data-toast]', (el) => showToast(el.dataset.toast));
   on('[data-print]', () => window.print());
   on('[data-copy]', (el) => copyText(el.dataset.copy || location.href, el.dataset.copyMessage || 'Copied'));
+  on('[data-copy-from]', (el) => {
+    const field = document.querySelector(el.dataset.copyFrom);
+    if (field) copyText(field.value, el.dataset.copyMessage || 'Copied');
+  });
+
+  // Small form helpers
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    // data-card-number: digits only, grouped in fours (4242 4242 4242 4242)
+    if (el.matches('[data-card-number]')) {
+      el.value = el.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+    // data-match="#password": confirm field must equal the other field
+    const confirm = el.matches('[data-match]') ? el : document.querySelector(`[data-match="#${el.id}"]`);
+    if (el.id || el.matches('[data-match]')) {
+      const other = confirm && document.querySelector(confirm.dataset.match);
+      if (confirm && other) confirm.setCustomValidity(confirm.value === other.value ? '' : 'Passwords must match');
+    }
+  });
+
+  // File drop zone: <label class="dropzone" data-dropzone for="fileId"> + <input type="file" id="fileId">
+  ['dragenter', 'dragover'].forEach((type) => document.addEventListener(type, (e) => {
+    const zone = e.target.closest?.('[data-dropzone]');
+    if (!zone) return;
+    e.preventDefault();
+    zone.classList.add('is-dragover');
+  }));
+  ['dragleave', 'drop'].forEach((type) => document.addEventListener(type, (e) => {
+    const zone = e.target.closest?.('[data-dropzone]');
+    if (!zone) return;
+    e.preventDefault();
+    if (type === 'dragleave' && zone.contains(e.relatedTarget)) return;
+    zone.classList.remove('is-dragover');
+    const input = document.getElementById(zone.htmlFor);
+    if (type === 'drop' && input && e.dataTransfer.files.length) {
+      input.files = e.dataTransfer.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }));
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches('input[type="file"]') || !e.target.id) return;
+    const list = document.querySelector(`[data-dropzone][for="${e.target.id}"] [data-dropzone-files]`);
+    if (list) {
+      const names = [...e.target.files].map((f) => f.name);
+      list.textContent = names.length ? `${names.length} selected: ${names.join(', ')}` : '';
+    }
+  });
   on('[data-mark-read]', (btn, e) => {
     e.preventDefault();
     document.querySelectorAll('.notify-dot').forEach((dot) => dot.remove());

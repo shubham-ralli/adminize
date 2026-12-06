@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Layout · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="form-layout">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Form Layout</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">Forms</li>
+              <li class="breadcrumb-item active" aria-current="page">Form Layout</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <a href="form-elements.html" class="btn btn-light"><i class="bi bi-ui-checks"></i> Form Elements</a>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Left column -->
+        <div class="col-xl-6 d-flex flex-column gap-4">
+
+          <!-- Basic form -->
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Basic Form</h2></div>
+            <div class="card-body">
+              <form class="needs-validation" novalidate data-demo-submit="Form submitted">
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="bf-name">Full name</label>
+                    <input class="form-control" id="bf-name" autocomplete="name" placeholder="Rahul Sharma" required>
+                    <div class="invalid-feedback">Enter your name.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="bf-email">Email</label>
+                    <input class="form-control" id="bf-email" type="email" autocomplete="email" placeholder="name@company.com" required>
+                    <div class="invalid-feedback">Enter a valid email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="bf-subject">Subject</label>
+                    <input class="form-control" id="bf-subject" placeholder="What is this about">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="bf-message">Message</label>
+                    <textarea class="form-control" id="bf-message" rows="4"></textarea>
+                  </div>
+                  <div class="col-12 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Form with icons -->
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Form with Icons</h2></div>
+            <div class="card-body">
+              <form class="needs-validation" novalidate data-demo-submit="Account created">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label" for="fi-username">Username</label>
+                    <div class="input-group has-validation">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <input class="form-control" id="fi-username" autocomplete="username" placeholder="rahul.sharma" required>
+                      <div class="invalid-feedback">Choose a username.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="fi-email">Email address</label>
+                    <div class="input-group has-validation">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      <input class="form-control" id="fi-email" type="email" autocomplete="email" placeholder="name@company.com" required>
+                      <div class="invalid-feedback">Enter a valid email.</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="fi-password">Password</label>
+                    <div class="input-group has-validation">
+                      <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                      <input class="form-control" id="fi-password" type="password" minlength="8" autocomplete="new-password" required>
+                      <div class="invalid-feedback">At least 8 characters.</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="fi-confirm">Confirm password</label>
+                    <div class="input-group has-validation">
+                      <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                      <input class="form-control" id="fi-confirm" type="password" minlength="8" autocomplete="new-password" required data-match="#fi-password">
+                      <div class="invalid-feedback">Passwords must match.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fi-remember">
+                      <label class="form-check-label" for="fi-remember">Remember me</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: contact form -->
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header"><h2 class="card-title">Contact Form</h2><span class="text-muted small"><span class="req">*</span> Required</span></div>
+            <div class="card-body">
+              <form class="needs-validation h-100 d-flex flex-column" novalidate data-demo-submit="Message sent">
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="cf-first">First name <span class="req">*</span></label>
+                    <input class="form-control" id="cf-first" autocomplete="given-name" required>
+                    <div class="invalid-feedback">Required.</div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="cf-last">Last name <span class="req">*</span></label>
+                    <input class="form-control" id="cf-last" autocomplete="family-name" required>
+                    <div class="invalid-feedback">Required.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="cf-email">Email <span class="req">*</span></label>
+                    <input class="form-control" id="cf-email" type="email" autocomplete="email" required>
+                    <div class="invalid-feedback">Enter a valid email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="cf-subject">Subject <span class="req">*</span></label>
+                    <select class="form-select" id="cf-subject" required>
+                      <option value="">Select a subject</option>
+                      <option>Order issue</option><option>Refund</option><option>Product question</option><option>Other</option>
+                    </select>
+                    <div class="invalid-feedback">Pick a subject.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="cf-message">Message <span class="req">*</span></label>
+                    <textarea class="form-control" id="cf-message" rows="8" required></textarea>
+                    <div class="invalid-feedback">Enter a message.</div>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end mt-auto pt-4">
+                  <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i> Send Message</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sectioned form: description left, fields right -->
+      <form class="card needs-validation" novalidate data-demo-submit="Profile saved">
+        <div class="card-header"><h2 class="card-title">Sectioned Form</h2><span class="text-muted small"><span class="req">*</span> Required</span></div>
+        <div class="card-body">
+          <div class="form-section">
+            <div class="form-section-intro">
+              <h3 class="card-title mb-1">Personal info</h3>
+              <p class="text-muted mb-0">Used on invoices and in the customer's profile.</p>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-first">First name <span class="req">*</span></label>
+                <input class="form-control" id="sf-first" autocomplete="given-name" required>
+                <div class="invalid-feedback">Required.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-last">Last name</label>
+                <input class="form-control" id="sf-last" autocomplete="family-name">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-gender">Gender <span class="req">*</span></label>
+                <select class="form-select" id="sf-gender" required>
+                  <option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option>
+                </select>
+                <div class="invalid-feedback">Pick one.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-dob">Date of birth <span class="req">*</span></label>
+                <input class="form-control" id="sf-dob" type="date" required>
+                <div class="invalid-feedback">Required.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="sf-category">Category <span class="req">*</span></label>
+                <select class="form-select" id="sf-category" required>
+                  <option value="">Select a category</option><option>Retail customer</option><option>Wholesale</option><option>Reseller</option>
+                </select>
+                <div class="invalid-feedback">Pick a category.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-intro">
+              <h3 class="card-title mb-1">Address</h3>
+              <p class="text-muted mb-0">Where orders are shipped.</p>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="sf-street">Street <span class="req">*</span></label>
+                <input class="form-control" id="sf-street" autocomplete="street-address" required>
+                <div class="invalid-feedback">Required.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-city">City <span class="req">*</span></label>
+                <input class="form-control" id="sf-city" autocomplete="address-level2" required>
+                <div class="invalid-feedback">Required.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-state">State <span class="req">*</span></label>
+                <input class="form-control" id="sf-state" autocomplete="address-level1" required>
+                <div class="invalid-feedback">Required.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-pin">PIN code <span class="req">*</span></label>
+                <input class="form-control num" id="sf-pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" required>
+                <div class="invalid-feedback">6 digits.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="sf-country">Country <span class="req">*</span></label>
+                <select class="form-select" id="sf-country" autocomplete="country-name" required>
+                  <option>India</option><option>United States</option><option>United Kingdom</option><option>Australia</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-intro">
+              <h3 class="card-title mb-1">Membership</h3>
+              <p class="text-muted mb-0">Can be changed later from Settings.</p>
+            </div>
+            <div class="row g-3" role="radiogroup" aria-label="Membership">
+              <div class="col-sm-6">
+                <label class="option-card">
+                  <input class="form-check-input" type="radio" name="sf-plan" checked>
+                  <span><span class="d-block fw-medium">Free</span><small class="text-muted">Up to 50 orders a month</small></span>
+                  <span class="num ms-auto">₹0</span>
+                </label>
+              </div>
+              <div class="col-sm-6">
+                <label class="option-card">
+                  <input class="form-check-input" type="radio" name="sf-plan">
+                  <span><span class="d-block fw-medium">Premium</span><small class="text-muted">Unlimited orders, priority support</small></span>
+                  <span class="num ms-auto">₹499/mo</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer justify-content-end">
+          <button type="reset" class="btn btn-light">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

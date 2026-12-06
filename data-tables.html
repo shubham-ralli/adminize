@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Tables · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="data-tables">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Data Tables</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">Tables</li>
+              <li class="breadcrumb-item active" aria-current="page">Data Tables</li>
+            </ol>
+          </nav>
+        </div>
+        <div class="page-actions">
+          <a href="basic-tables.html" class="btn btn-light"><i class="bi bi-table"></i> Basic Tables</a>
+        </div>
+      </div>
+
+      <p class="text-muted mb-4">Live search, sortable columns, rows per page, filters and CSV export with <code>js/table.js</code>. Each table works on its own.</p>
+
+      <div class="card mb-4" id="dt-staff" data-table data-per-page="10" data-label="staff">
+        <div class="card-header"><h2 class="card-title">Staff directory</h2><span class="text-muted small">Search · sort · pages</span></div>
+        <div class="table-toolbar">
+          <label class="entries">Show
+            <select class="form-select form-select-sm w-auto" data-table-per-page aria-label="Rows per page">
+              <option value="5">5</option><option value="10">10</option><option value="25">25</option>
+            </select>
+          entries</label>
+          <div class="ms-auto"></div>
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search staff" aria-label="Search staff">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead><tr><th data-sort>Name</th><th data-sort>Position</th><th data-sort>Office</th><th data-sort>Age</th><th data-sort>Start date</th><th data-sort class="text-end">Salary</th></tr></thead>
+            <tbody>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">AM</span><div><span class="name">Aarav Mehta</span><small>aarav.mehta@example.com</small></div></div></td>
+                    <td>Store manager</td>
+                    <td>Delhi</td>
+                    <td class="num">30</td>
+                    <td class="text-muted" data-sort-value="2024-12-04">04 Dec 2024</td>
+                    <td class="num text-end">₹1,23,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">IN</span><div><span class="name">Ishita Nair</span><small>ishita.nair@example.com</small></div></div></td>
+                    <td>Support executive</td>
+                    <td>Jaipur</td>
+                    <td class="num">24</td>
+                    <td class="text-muted" data-sort-value="2025-11-04">04 Nov 2025</td>
+                    <td class="num text-end">₹40,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">KK</span><div><span class="name">Kabir Khanna</span><small>kabir.khanna@example.com</small></div></div></td>
+                    <td>Warehouse lead</td>
+                    <td>Hyderabad</td>
+                    <td class="num">55</td>
+                    <td class="text-muted" data-sort-value="2026-04-27">27 Apr 2026</td>
+                    <td class="num text-end">₹46,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">MR</span><div><span class="name">Meera Reddy</span><small>meera.reddy@example.com</small></div></div></td>
+                    <td>Delivery coordinator</td>
+                    <td>Pune</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2025-01-16">16 Jan 2025</td>
+                    <td class="num text-end">₹36,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">RB</span><div><span class="name">Rohan Bose</span><small>rohan.bose@example.com</small></div></div></td>
+                    <td>Catalog specialist</td>
+                    <td>Bengaluru</td>
+                    <td class="num">34</td>
+                    <td class="text-muted" data-sort-value="2025-06-10">10 Jun 2025</td>
+                    <td class="num text-end">₹31,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">AK</span><div><span class="name">Ananya Kulkarni</span><small>ananya.kulkarni@example.com</small></div></div></td>
+                    <td>Accountant</td>
+                    <td>Mumbai</td>
+                    <td class="num">48</td>
+                    <td class="text-muted" data-sort-value="2024-04-05">05 Apr 2024</td>
+                    <td class="num text-end">₹1,29,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">DC</span><div><span class="name">Dev Chopra</span><small>dev.chopra@example.com</small></div></div></td>
+                    <td>Marketing executive</td>
+                    <td>Delhi</td>
+                    <td class="num">36</td>
+                    <td class="text-muted" data-sort-value="2024-03-19">19 Mar 2024</td>
+                    <td class="num text-end">₹45,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">KM</span><div><span class="name">Kavya Menon</span><small>kavya.menon@example.com</small></div></div></td>
+                    <td>Software engineer</td>
+                    <td>Jaipur</td>
+                    <td class="num">48</td>
+                    <td class="text-muted" data-sort-value="2025-07-25">25 Jul 2025</td>
+                    <td class="num text-end">₹37,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">AS</span><div><span class="name">Arjun Saxena</span><small>arjun.saxena@example.com</small></div></div></td>
+                    <td>Product designer</td>
+                    <td>Hyderabad</td>
+                    <td class="num">57</td>
+                    <td class="text-muted" data-sort-value="2026-05-03">03 May 2026</td>
+                    <td class="num text-end">₹53,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">DP</span><div><span class="name">Diya Pillai</span><small>diya.pillai@example.com</small></div></div></td>
+                    <td>Packing associate</td>
+                    <td>Pune</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2024-08-23">23 Aug 2024</td>
+                    <td class="num text-end">₹37,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">NA</span><div><span class="name">Nikhil Agarwal</span><small>nikhil.agarwal@example.com</small></div></div></td>
+                    <td>Store manager</td>
+                    <td>Bengaluru</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2025-08-20">20 Aug 2025</td>
+                    <td class="num text-end">₹1,23,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">PD</span><div><span class="name">Pooja Dutta</span><small>pooja.dutta@example.com</small></div></div></td>
+                    <td>Support executive</td>
+                    <td>Mumbai</td>
+                    <td class="num">35</td>
+                    <td class="text-muted" data-sort-value="2024-02-27">27 Feb 2024</td>
+                    <td class="num text-end">₹33,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">SB</span><div><span class="name">Siddharth Bhat</span><small>siddharth.bhat@example.com</small></div></div></td>
+                    <td>Warehouse lead</td>
+                    <td>Delhi</td>
+                    <td class="num">29</td>
+                    <td class="text-muted" data-sort-value="2025-07-31">31 Jul 2025</td>
+                    <td class="num text-end">₹96,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">TM</span><div><span class="name">Tanvi Malhotra</span><small>tanvi.malhotra@example.com</small></div></div></td>
+                    <td>Delivery coordinator</td>
+                    <td>Jaipur</td>
+                    <td class="num">30</td>
+                    <td class="text-muted" data-sort-value="2025-03-12">12 Mar 2025</td>
+                    <td class="num text-end">₹52,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">YM</span><div><span class="name">Yash Mehta</span><small>yash.mehta@example.com</small></div></div></td>
+                    <td>Catalog specialist</td>
+                    <td>Hyderabad</td>
+                    <td class="num">40</td>
+                    <td class="text-muted" data-sort-value="2025-08-14">14 Aug 2025</td>
+                    <td class="num text-end">₹68,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">AN</span><div><span class="name">Aditi Nair</span><small>aditi.nair@example.com</small></div></div></td>
+                    <td>Accountant</td>
+                    <td>Pune</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2024-04-22">22 Apr 2024</td>
+                    <td class="num text-end">₹70,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">VK</span><div><span class="name">Varun Khanna</span><small>varun.khanna@example.com</small></div></div></td>
+                    <td>Marketing executive</td>
+                    <td>Bengaluru</td>
+                    <td class="num">27</td>
+                    <td class="text-muted" data-sort-value="2025-01-23">23 Jan 2025</td>
+                    <td class="num text-end">₹38,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">SR</span><div><span class="name">Sana Reddy</span><small>sana.reddy@example.com</small></div></div></td>
+                    <td>Software engineer</td>
+                    <td>Mumbai</td>
+                    <td class="num">24</td>
+                    <td class="text-muted" data-sort-value="2025-08-07">07 Aug 2025</td>
+                    <td class="num text-end">₹74,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">KB</span><div><span class="name">Kunal Bose</span><small>kunal.bose@example.com</small></div></div></td>
+                    <td>Product designer</td>
+                    <td>Delhi</td>
+                    <td class="num">55</td>
+                    <td class="text-muted" data-sort-value="2025-05-30">30 May 2025</td>
+                    <td class="num text-end">₹1,31,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">NK</span><div><span class="name">Nisha Kulkarni</span><small>nisha.kulkarni@example.com</small></div></div></td>
+                    <td>Packing associate</td>
+                    <td>Jaipur</td>
+                    <td class="num">41</td>
+                    <td class="text-muted" data-sort-value="2026-03-13">13 Mar 2026</td>
+                    <td class="num text-end">₹1,41,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">HC</span><div><span class="name">Harsh Chopra</span><small>harsh.chopra@example.com</small></div></div></td>
+                    <td>Store manager</td>
+                    <td>Hyderabad</td>
+                    <td class="num">50</td>
+                    <td class="text-muted" data-sort-value="2025-08-29">29 Aug 2025</td>
+                    <td class="num text-end">₹1,14,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">RM</span><div><span class="name">Ritika Menon</span><small>ritika.menon@example.com</small></div></div></td>
+                    <td>Support executive</td>
+                    <td>Pune</td>
+                    <td class="num">36</td>
+                    <td class="text-muted" data-sort-value="2024-11-09">09 Nov 2024</td>
+                    <td class="num text-end">₹68,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">OS</span><div><span class="name">Om Saxena</span><small>om.saxena@example.com</small></div></div></td>
+                    <td>Warehouse lead</td>
+                    <td>Bengaluru</td>
+                    <td class="num">36</td>
+                    <td class="text-muted" data-sort-value="2025-12-23">23 Dec 2025</td>
+                    <td class="num text-end">₹42,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">SP</span><div><span class="name">Simran Pillai</span><small>simran.pillai@example.com</small></div></div></td>
+                    <td>Delivery coordinator</td>
+                    <td>Mumbai</td>
+                    <td class="num">40</td>
+                    <td class="text-muted" data-sort-value="2025-08-18">18 Aug 2025</td>
+                    <td class="num text-end">₹1,56,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">AA</span><div><span class="name">Aryan Agarwal</span><small>aryan.agarwal@example.com</small></div></div></td>
+                    <td>Catalog specialist</td>
+                    <td>Delhi</td>
+                    <td class="num">42</td>
+                    <td class="text-muted" data-sort-value="2025-05-28">28 May 2025</td>
+                    <td class="num text-end">₹1,36,500</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">LD</span><div><span class="name">Lakshmi Dutta</span><small>lakshmi.dutta@example.com</small></div></div></td>
+                    <td>Accountant</td>
+                    <td>Jaipur</td>
+                    <td class="num">25</td>
+                    <td class="text-muted" data-sort-value="2024-10-28">28 Oct 2024</td>
+                    <td class="num text-end">₹52,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">FB</span><div><span class="name">Farhan Bhat</span><small>farhan.bhat@example.com</small></div></div></td>
+                    <td>Marketing executive</td>
+                    <td>Hyderabad</td>
+                    <td class="num">47</td>
+                    <td class="text-muted" data-sort-value="2025-06-15">15 Jun 2025</td>
+                    <td class="num text-end">₹64,000</td>
+                  </tr>
+                  <tr>
+                    <td><div class="user-cell"><span class="avatar">ZM</span><div><span class="name">Zoya Malhotra</span><small>zoya.malhotra@example.com</small></div></div></td>
+                    <td>Software engineer</td>
+                    <td>Pune</td>
+                    <td class="num">42</td>
+                    <td class="text-muted" data-sort-value="2026-02-21">21 Feb 2026</td>
+                    <td class="num text-end">₹60,500</td>
+                  </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted small" data-table-info aria-live="polite"></span>
+          <nav aria-label="Staff pagination"><ul class="pagination pagination-sm" data-table-pagination></ul></nav>
+        </div>
+      </div>
+
+      <div class="card mb-4" id="dt-bulk" data-table data-per-page="5" data-label="staff">
+        <div class="card-header"><h2 class="card-title">Bordered, with selection and actions</h2><span class="text-muted small">Filter by office</span></div>
+        <div class="table-toolbar">
+          <label class="entries">Show
+            <select class="form-select form-select-sm w-auto" data-table-per-page aria-label="Rows per page">
+              <option value="5">5</option><option value="10">10</option><option value="25">25</option>
+            </select>
+          entries</label>
+          <select class="form-select w-auto" data-table-filter="office" aria-label="Filter by office">
+            <option value="">All offices</option><option value="delhi">Delhi</option><option value="mumbai">Mumbai</option><option value="bengaluru">Bengaluru</option><option value="pune">Pune</option><option value="hyderabad">Hyderabad</option><option value="jaipur">Jaipur</option>
+          </select>
+          <div class="ms-auto"></div>
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search" aria-label="Search">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead><tr>
+              <th style="width: 1%"><input class="form-check-input" type="checkbox" data-check-all aria-label="Select all"></th>
+              <th data-sort>Name</th><th data-sort>Position</th><th data-sort>Office</th><th data-sort>Age</th><th data-sort>Start date</th><th data-sort>Salary</th><th class="text-end" data-no-export>Actions</th>
+            </tr></thead>
+            <tbody>
+                  <tr data-office="delhi">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Aarav Mehta"></td>
+                    <td class="fw-medium">Aarav Mehta</td>
+                    <td>Store manager</td>
+                    <td>Delhi</td>
+                    <td class="num">30</td>
+                    <td class="text-muted" data-sort-value="2024-12-04">04 Dec 2024</td>
+                    <td class="num">₹1,23,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Aarav Mehta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Aarav Mehta" data-confirm="Delete Aarav Mehta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="jaipur">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Ishita Nair"></td>
+                    <td class="fw-medium">Ishita Nair</td>
+                    <td>Support executive</td>
+                    <td>Jaipur</td>
+                    <td class="num">24</td>
+                    <td class="text-muted" data-sort-value="2025-11-04">04 Nov 2025</td>
+                    <td class="num">₹40,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Ishita Nair" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Ishita Nair" data-confirm="Delete Ishita Nair?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="hyderabad">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Kabir Khanna"></td>
+                    <td class="fw-medium">Kabir Khanna</td>
+                    <td>Warehouse lead</td>
+                    <td>Hyderabad</td>
+                    <td class="num">55</td>
+                    <td class="text-muted" data-sort-value="2026-04-27">27 Apr 2026</td>
+                    <td class="num">₹46,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Kabir Khanna" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Kabir Khanna" data-confirm="Delete Kabir Khanna?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="pune">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Meera Reddy"></td>
+                    <td class="fw-medium">Meera Reddy</td>
+                    <td>Delivery coordinator</td>
+                    <td>Pune</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2025-01-16">16 Jan 2025</td>
+                    <td class="num">₹36,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Meera Reddy" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Meera Reddy" data-confirm="Delete Meera Reddy?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="bengaluru">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Rohan Bose"></td>
+                    <td class="fw-medium">Rohan Bose</td>
+                    <td>Catalog specialist</td>
+                    <td>Bengaluru</td>
+                    <td class="num">34</td>
+                    <td class="text-muted" data-sort-value="2025-06-10">10 Jun 2025</td>
+                    <td class="num">₹31,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Rohan Bose" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Rohan Bose" data-confirm="Delete Rohan Bose?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="mumbai">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Ananya Kulkarni"></td>
+                    <td class="fw-medium">Ananya Kulkarni</td>
+                    <td>Accountant</td>
+                    <td>Mumbai</td>
+                    <td class="num">48</td>
+                    <td class="text-muted" data-sort-value="2024-04-05">05 Apr 2024</td>
+                    <td class="num">₹1,29,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Ananya Kulkarni" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Ananya Kulkarni" data-confirm="Delete Ananya Kulkarni?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="delhi">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Dev Chopra"></td>
+                    <td class="fw-medium">Dev Chopra</td>
+                    <td>Marketing executive</td>
+                    <td>Delhi</td>
+                    <td class="num">36</td>
+                    <td class="text-muted" data-sort-value="2024-03-19">19 Mar 2024</td>
+                    <td class="num">₹45,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Dev Chopra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Dev Chopra" data-confirm="Delete Dev Chopra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="jaipur">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Kavya Menon"></td>
+                    <td class="fw-medium">Kavya Menon</td>
+                    <td>Software engineer</td>
+                    <td>Jaipur</td>
+                    <td class="num">48</td>
+                    <td class="text-muted" data-sort-value="2025-07-25">25 Jul 2025</td>
+                    <td class="num">₹37,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Kavya Menon" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Kavya Menon" data-confirm="Delete Kavya Menon?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="hyderabad">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Arjun Saxena"></td>
+                    <td class="fw-medium">Arjun Saxena</td>
+                    <td>Product designer</td>
+                    <td>Hyderabad</td>
+                    <td class="num">57</td>
+                    <td class="text-muted" data-sort-value="2026-05-03">03 May 2026</td>
+                    <td class="num">₹53,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Arjun Saxena" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Arjun Saxena" data-confirm="Delete Arjun Saxena?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="pune">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Diya Pillai"></td>
+                    <td class="fw-medium">Diya Pillai</td>
+                    <td>Packing associate</td>
+                    <td>Pune</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2024-08-23">23 Aug 2024</td>
+                    <td class="num">₹37,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Diya Pillai" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Diya Pillai" data-confirm="Delete Diya Pillai?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="bengaluru">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Nikhil Agarwal"></td>
+                    <td class="fw-medium">Nikhil Agarwal</td>
+                    <td>Store manager</td>
+                    <td>Bengaluru</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2025-08-20">20 Aug 2025</td>
+                    <td class="num">₹1,23,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Nikhil Agarwal" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Nikhil Agarwal" data-confirm="Delete Nikhil Agarwal?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="mumbai">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Pooja Dutta"></td>
+                    <td class="fw-medium">Pooja Dutta</td>
+                    <td>Support executive</td>
+                    <td>Mumbai</td>
+                    <td class="num">35</td>
+                    <td class="text-muted" data-sort-value="2024-02-27">27 Feb 2024</td>
+                    <td class="num">₹33,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Pooja Dutta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Pooja Dutta" data-confirm="Delete Pooja Dutta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="delhi">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Siddharth Bhat"></td>
+                    <td class="fw-medium">Siddharth Bhat</td>
+                    <td>Warehouse lead</td>
+                    <td>Delhi</td>
+                    <td class="num">29</td>
+                    <td class="text-muted" data-sort-value="2025-07-31">31 Jul 2025</td>
+                    <td class="num">₹96,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Siddharth Bhat" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Siddharth Bhat" data-confirm="Delete Siddharth Bhat?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="jaipur">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Tanvi Malhotra"></td>
+                    <td class="fw-medium">Tanvi Malhotra</td>
+                    <td>Delivery coordinator</td>
+                    <td>Jaipur</td>
+                    <td class="num">30</td>
+                    <td class="text-muted" data-sort-value="2025-03-12">12 Mar 2025</td>
+                    <td class="num">₹52,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Tanvi Malhotra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Tanvi Malhotra" data-confirm="Delete Tanvi Malhotra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="hyderabad">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Yash Mehta"></td>
+                    <td class="fw-medium">Yash Mehta</td>
+                    <td>Catalog specialist</td>
+                    <td>Hyderabad</td>
+                    <td class="num">40</td>
+                    <td class="text-muted" data-sort-value="2025-08-14">14 Aug 2025</td>
+                    <td class="num">₹68,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Yash Mehta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Yash Mehta" data-confirm="Delete Yash Mehta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="pune">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Aditi Nair"></td>
+                    <td class="fw-medium">Aditi Nair</td>
+                    <td>Accountant</td>
+                    <td>Pune</td>
+                    <td class="num">58</td>
+                    <td class="text-muted" data-sort-value="2024-04-22">22 Apr 2024</td>
+                    <td class="num">₹70,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Aditi Nair" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Aditi Nair" data-confirm="Delete Aditi Nair?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="bengaluru">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Varun Khanna"></td>
+                    <td class="fw-medium">Varun Khanna</td>
+                    <td>Marketing executive</td>
+                    <td>Bengaluru</td>
+                    <td class="num">27</td>
+                    <td class="text-muted" data-sort-value="2025-01-23">23 Jan 2025</td>
+                    <td class="num">₹38,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Varun Khanna" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Varun Khanna" data-confirm="Delete Varun Khanna?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="mumbai">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Sana Reddy"></td>
+                    <td class="fw-medium">Sana Reddy</td>
+                    <td>Software engineer</td>
+                    <td>Mumbai</td>
+                    <td class="num">24</td>
+                    <td class="text-muted" data-sort-value="2025-08-07">07 Aug 2025</td>
+                    <td class="num">₹74,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Sana Reddy" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Sana Reddy" data-confirm="Delete Sana Reddy?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="delhi">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Kunal Bose"></td>
+                    <td class="fw-medium">Kunal Bose</td>
+                    <td>Product designer</td>
+                    <td>Delhi</td>
+                    <td class="num">55</td>
+                    <td class="text-muted" data-sort-value="2025-05-30">30 May 2025</td>
+                    <td class="num">₹1,31,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Kunal Bose" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Kunal Bose" data-confirm="Delete Kunal Bose?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="jaipur">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Nisha Kulkarni"></td>
+                    <td class="fw-medium">Nisha Kulkarni</td>
+                    <td>Packing associate</td>
+                    <td>Jaipur</td>
+                    <td class="num">41</td>
+                    <td class="text-muted" data-sort-value="2026-03-13">13 Mar 2026</td>
+                    <td class="num">₹1,41,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Nisha Kulkarni" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Nisha Kulkarni" data-confirm="Delete Nisha Kulkarni?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="hyderabad">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Harsh Chopra"></td>
+                    <td class="fw-medium">Harsh Chopra</td>
+                    <td>Store manager</td>
+                    <td>Hyderabad</td>
+                    <td class="num">50</td>
+                    <td class="text-muted" data-sort-value="2025-08-29">29 Aug 2025</td>
+                    <td class="num">₹1,14,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Harsh Chopra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Harsh Chopra" data-confirm="Delete Harsh Chopra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="pune">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Ritika Menon"></td>
+                    <td class="fw-medium">Ritika Menon</td>
+                    <td>Support executive</td>
+                    <td>Pune</td>
+                    <td class="num">36</td>
+                    <td class="text-muted" data-sort-value="2024-11-09">09 Nov 2024</td>
+                    <td class="num">₹68,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Ritika Menon" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Ritika Menon" data-confirm="Delete Ritika Menon?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="bengaluru">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Om Saxena"></td>
+                    <td class="fw-medium">Om Saxena</td>
+                    <td>Warehouse lead</td>
+                    <td>Bengaluru</td>
+                    <td class="num">36</td>
+                    <td class="text-muted" data-sort-value="2025-12-23">23 Dec 2025</td>
+                    <td class="num">₹42,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Om Saxena" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Om Saxena" data-confirm="Delete Om Saxena?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="mumbai">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Simran Pillai"></td>
+                    <td class="fw-medium">Simran Pillai</td>
+                    <td>Delivery coordinator</td>
+                    <td>Mumbai</td>
+                    <td class="num">40</td>
+                    <td class="text-muted" data-sort-value="2025-08-18">18 Aug 2025</td>
+                    <td class="num">₹1,56,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Simran Pillai" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Simran Pillai" data-confirm="Delete Simran Pillai?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="delhi">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Aryan Agarwal"></td>
+                    <td class="fw-medium">Aryan Agarwal</td>
+                    <td>Catalog specialist</td>
+                    <td>Delhi</td>
+                    <td class="num">42</td>
+                    <td class="text-muted" data-sort-value="2025-05-28">28 May 2025</td>
+                    <td class="num">₹1,36,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Aryan Agarwal" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Aryan Agarwal" data-confirm="Delete Aryan Agarwal?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="jaipur">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Lakshmi Dutta"></td>
+                    <td class="fw-medium">Lakshmi Dutta</td>
+                    <td>Accountant</td>
+                    <td>Jaipur</td>
+                    <td class="num">25</td>
+                    <td class="text-muted" data-sort-value="2024-10-28">28 Oct 2024</td>
+                    <td class="num">₹52,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Lakshmi Dutta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Lakshmi Dutta" data-confirm="Delete Lakshmi Dutta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="hyderabad">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Farhan Bhat"></td>
+                    <td class="fw-medium">Farhan Bhat</td>
+                    <td>Marketing executive</td>
+                    <td>Hyderabad</td>
+                    <td class="num">47</td>
+                    <td class="text-muted" data-sort-value="2025-06-15">15 Jun 2025</td>
+                    <td class="num">₹64,000</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Farhan Bhat" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Farhan Bhat" data-confirm="Delete Farhan Bhat?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-office="pune">
+                    <td><input class="form-check-input" type="checkbox" aria-label="Select Zoya Malhotra"></td>
+                    <td class="fw-medium">Zoya Malhotra</td>
+                    <td>Software engineer</td>
+                    <td>Pune</td>
+                    <td class="num">42</td>
+                    <td class="text-muted" data-sort-value="2026-02-21">21 Feb 2026</td>
+                    <td class="num">₹60,500</td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Zoya Malhotra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Zoya Malhotra" data-confirm="Delete Zoya Malhotra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted small" data-table-info aria-live="polite"></span>
+          <nav aria-label="Bulk table pagination"><ul class="pagination pagination-sm" data-table-pagination></ul></nav>
+        </div>
+      </div>
+
+      <div class="card" id="dt-hiring" data-table data-per-page="10" data-label="candidates">
+        <div class="card-header"><h2 class="card-title">Hiring pipeline</h2>
+          <button class="btn btn-light btn-sm" data-table-export><i class="bi bi-download"></i> Download CSV</button>
+        </div>
+        <div class="table-toolbar">
+          <label class="entries">Show
+            <select class="form-select form-select-sm w-auto" data-table-per-page aria-label="Rows per page">
+              <option value="5">5</option><option value="10">10</option><option value="25">25</option>
+            </select>
+          entries</label>
+          <select class="form-select w-auto" data-table-filter="status" aria-label="Filter by status">
+            <option value="">All status</option><option value="hired">Hired</option><option value="in progress">In progress</option><option value="pending">Pending</option>
+          </select>
+          <div class="ms-auto"></div>
+          <div class="search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" data-table-search placeholder="Search candidates" aria-label="Search candidates">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead><tr><th data-sort>Candidate</th><th data-sort>Position</th><th data-sort>Salary</th><th data-sort>Office</th><th data-sort>Status</th><th class="text-end" data-no-export>Actions</th></tr></thead>
+            <tbody>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">AM</span><div><span class="name">Aarav Mehta</span><small>aarav.mehta@example.com</small></div></div></td>
+                    <td>Store manager</td>
+                    <td class="num">₹1,23,000</td>
+                    <td>Delhi</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Aarav Mehta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Aarav Mehta" data-confirm="Delete Aarav Mehta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">IN</span><div><span class="name">Ishita Nair</span><small>ishita.nair@example.com</small></div></div></td>
+                    <td>Support executive</td>
+                    <td class="num">₹40,500</td>
+                    <td>Jaipur</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Ishita Nair" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Ishita Nair" data-confirm="Delete Ishita Nair?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">KK</span><div><span class="name">Kabir Khanna</span><small>kabir.khanna@example.com</small></div></div></td>
+                    <td>Warehouse lead</td>
+                    <td class="num">₹46,000</td>
+                    <td>Hyderabad</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Kabir Khanna" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Kabir Khanna" data-confirm="Delete Kabir Khanna?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">MR</span><div><span class="name">Meera Reddy</span><small>meera.reddy@example.com</small></div></div></td>
+                    <td>Delivery coordinator</td>
+                    <td class="num">₹36,500</td>
+                    <td>Pune</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Meera Reddy" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Meera Reddy" data-confirm="Delete Meera Reddy?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">RB</span><div><span class="name">Rohan Bose</span><small>rohan.bose@example.com</small></div></div></td>
+                    <td>Catalog specialist</td>
+                    <td class="num">₹31,500</td>
+                    <td>Bengaluru</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Rohan Bose" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Rohan Bose" data-confirm="Delete Rohan Bose?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">AK</span><div><span class="name">Ananya Kulkarni</span><small>ananya.kulkarni@example.com</small></div></div></td>
+                    <td>Accountant</td>
+                    <td class="num">₹1,29,000</td>
+                    <td>Mumbai</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Ananya Kulkarni" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Ananya Kulkarni" data-confirm="Delete Ananya Kulkarni?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">DC</span><div><span class="name">Dev Chopra</span><small>dev.chopra@example.com</small></div></div></td>
+                    <td>Marketing executive</td>
+                    <td class="num">₹45,000</td>
+                    <td>Delhi</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Dev Chopra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Dev Chopra" data-confirm="Delete Dev Chopra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">KM</span><div><span class="name">Kavya Menon</span><small>kavya.menon@example.com</small></div></div></td>
+                    <td>Software engineer</td>
+                    <td class="num">₹37,000</td>
+                    <td>Jaipur</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Kavya Menon" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Kavya Menon" data-confirm="Delete Kavya Menon?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">AS</span><div><span class="name">Arjun Saxena</span><small>arjun.saxena@example.com</small></div></div></td>
+                    <td>Product designer</td>
+                    <td class="num">₹53,500</td>
+                    <td>Hyderabad</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Arjun Saxena" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Arjun Saxena" data-confirm="Delete Arjun Saxena?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">DP</span><div><span class="name">Diya Pillai</span><small>diya.pillai@example.com</small></div></div></td>
+                    <td>Packing associate</td>
+                    <td class="num">₹37,500</td>
+                    <td>Pune</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Diya Pillai" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Diya Pillai" data-confirm="Delete Diya Pillai?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">NA</span><div><span class="name">Nikhil Agarwal</span><small>nikhil.agarwal@example.com</small></div></div></td>
+                    <td>Store manager</td>
+                    <td class="num">₹1,23,500</td>
+                    <td>Bengaluru</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Nikhil Agarwal" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Nikhil Agarwal" data-confirm="Delete Nikhil Agarwal?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">PD</span><div><span class="name">Pooja Dutta</span><small>pooja.dutta@example.com</small></div></div></td>
+                    <td>Support executive</td>
+                    <td class="num">₹33,500</td>
+                    <td>Mumbai</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Pooja Dutta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Pooja Dutta" data-confirm="Delete Pooja Dutta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">SB</span><div><span class="name">Siddharth Bhat</span><small>siddharth.bhat@example.com</small></div></div></td>
+                    <td>Warehouse lead</td>
+                    <td class="num">₹96,000</td>
+                    <td>Delhi</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Siddharth Bhat" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Siddharth Bhat" data-confirm="Delete Siddharth Bhat?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">TM</span><div><span class="name">Tanvi Malhotra</span><small>tanvi.malhotra@example.com</small></div></div></td>
+                    <td>Delivery coordinator</td>
+                    <td class="num">₹52,000</td>
+                    <td>Jaipur</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Tanvi Malhotra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Tanvi Malhotra" data-confirm="Delete Tanvi Malhotra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">YM</span><div><span class="name">Yash Mehta</span><small>yash.mehta@example.com</small></div></div></td>
+                    <td>Catalog specialist</td>
+                    <td class="num">₹68,000</td>
+                    <td>Hyderabad</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Yash Mehta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Yash Mehta" data-confirm="Delete Yash Mehta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">AN</span><div><span class="name">Aditi Nair</span><small>aditi.nair@example.com</small></div></div></td>
+                    <td>Accountant</td>
+                    <td class="num">₹70,000</td>
+                    <td>Pune</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Aditi Nair" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Aditi Nair" data-confirm="Delete Aditi Nair?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">VK</span><div><span class="name">Varun Khanna</span><small>varun.khanna@example.com</small></div></div></td>
+                    <td>Marketing executive</td>
+                    <td class="num">₹38,000</td>
+                    <td>Bengaluru</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Varun Khanna" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Varun Khanna" data-confirm="Delete Varun Khanna?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">SR</span><div><span class="name">Sana Reddy</span><small>sana.reddy@example.com</small></div></div></td>
+                    <td>Software engineer</td>
+                    <td class="num">₹74,500</td>
+                    <td>Mumbai</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Sana Reddy" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Sana Reddy" data-confirm="Delete Sana Reddy?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">KB</span><div><span class="name">Kunal Bose</span><small>kunal.bose@example.com</small></div></div></td>
+                    <td>Product designer</td>
+                    <td class="num">₹1,31,000</td>
+                    <td>Delhi</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Kunal Bose" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Kunal Bose" data-confirm="Delete Kunal Bose?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">NK</span><div><span class="name">Nisha Kulkarni</span><small>nisha.kulkarni@example.com</small></div></div></td>
+                    <td>Packing associate</td>
+                    <td class="num">₹1,41,000</td>
+                    <td>Jaipur</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Nisha Kulkarni" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Nisha Kulkarni" data-confirm="Delete Nisha Kulkarni?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">HC</span><div><span class="name">Harsh Chopra</span><small>harsh.chopra@example.com</small></div></div></td>
+                    <td>Store manager</td>
+                    <td class="num">₹1,14,500</td>
+                    <td>Hyderabad</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Harsh Chopra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Harsh Chopra" data-confirm="Delete Harsh Chopra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">RM</span><div><span class="name">Ritika Menon</span><small>ritika.menon@example.com</small></div></div></td>
+                    <td>Support executive</td>
+                    <td class="num">₹68,000</td>
+                    <td>Pune</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Ritika Menon" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Ritika Menon" data-confirm="Delete Ritika Menon?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">OS</span><div><span class="name">Om Saxena</span><small>om.saxena@example.com</small></div></div></td>
+                    <td>Warehouse lead</td>
+                    <td class="num">₹42,500</td>
+                    <td>Bengaluru</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Om Saxena" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Om Saxena" data-confirm="Delete Om Saxena?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">SP</span><div><span class="name">Simran Pillai</span><small>simran.pillai@example.com</small></div></div></td>
+                    <td>Delivery coordinator</td>
+                    <td class="num">₹1,56,000</td>
+                    <td>Mumbai</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Simran Pillai" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Simran Pillai" data-confirm="Delete Simran Pillai?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">AA</span><div><span class="name">Aryan Agarwal</span><small>aryan.agarwal@example.com</small></div></div></td>
+                    <td>Catalog specialist</td>
+                    <td class="num">₹1,36,500</td>
+                    <td>Delhi</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Aryan Agarwal" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Aryan Agarwal" data-confirm="Delete Aryan Agarwal?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="in progress">
+                    <td><div class="user-cell"><span class="avatar">LD</span><div><span class="name">Lakshmi Dutta</span><small>lakshmi.dutta@example.com</small></div></div></td>
+                    <td>Accountant</td>
+                    <td class="num">₹52,000</td>
+                    <td>Jaipur</td>
+                    <td><span class="badge badge-soft-info">In progress</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Lakshmi Dutta" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Lakshmi Dutta" data-confirm="Delete Lakshmi Dutta?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="pending">
+                    <td><div class="user-cell"><span class="avatar">FB</span><div><span class="name">Farhan Bhat</span><small>farhan.bhat@example.com</small></div></div></td>
+                    <td>Marketing executive</td>
+                    <td class="num">₹64,000</td>
+                    <td>Hyderabad</td>
+                    <td><span class="badge badge-soft-warning">Pending</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Farhan Bhat" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Farhan Bhat" data-confirm="Delete Farhan Bhat?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+                  <tr data-status="hired">
+                    <td><div class="user-cell"><span class="avatar">ZM</span><div><span class="name">Zoya Malhotra</span><small>zoya.malhotra@example.com</small></div></div></td>
+                    <td>Software engineer</td>
+                    <td class="num">₹60,500</td>
+                    <td>Pune</td>
+                    <td><span class="badge badge-soft-success">Hired</span></td>
+                    <td><div class="table-actions">
+                      <button class="btn btn-light btn-icon btn-sm" aria-label="Edit Zoya Malhotra" data-toast="Open your edit form here"><i class="bi bi-pencil"></i></button>
+                      <button class="btn btn-light btn-icon btn-sm text-danger" aria-label="Delete Zoya Malhotra" data-confirm="Delete Zoya Malhotra?"><i class="bi bi-trash"></i></button>
+                    </div></td>
+                  </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer">
+          <span class="text-muted small" data-table-info aria-live="polite"></span>
+          <nav aria-label="Hiring pagination"><ul class="pagination pagination-sm" data-table-pagination></ul></nav>
+        </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/table.js"></script>
+</body>
+</html>
