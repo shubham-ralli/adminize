@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-list">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">List</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">List</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Groups of related items, from plain text lists to interactive rows. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Basic</h2></div>
+            <div class="card-body " data-demo>
+              <ul class="list-group">
+                <li class="list-group-item">Orders</li>
+                <li class="list-group-item">Products</li>
+                <li class="list-group-item">Customers</li>
+                <li class="list-group-item">Reports</li>
+              </ul>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">With icons and counts</h2></div>
+            <div class="card-body " data-demo>
+              <ul class="list-group">
+                <li class="list-group-item d-flex align-items-center gap-2"><i class="bi bi-inbox text-muted"></i> Inbox <span class="ms-auto num text-muted small">24</span></li>
+                <li class="list-group-item d-flex align-items-center gap-2"><i class="bi bi-send text-muted"></i> Sent <span class="ms-auto num text-muted small">8</span></li>
+                <li class="list-group-item d-flex align-items-center gap-2"><i class="bi bi-archive text-muted"></i> Archive <span class="ms-auto num text-muted small">132</span></li>
+              </ul>
+            </div>
+          </div>
+      </div>
+      </div>
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Links with active item</h2></div>
+            <div class="card-body " data-demo>
+              <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action active" aria-current="true">General</a>
+                <a href="#" class="list-group-item list-group-item-action">Notifications</a>
+                <a href="#" class="list-group-item list-group-item-action">Security</a>
+                <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">Billing (soon)</a>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">With checkboxes</h2></div>
+            <div class="card-body " data-demo>
+              <div class="list-group">
+                <label class="list-group-item d-flex gap-2"><input class="form-check-input flex-shrink-0" type="checkbox" checked> Pack order #1041</label>
+                <label class="list-group-item d-flex gap-2"><input class="form-check-input flex-shrink-0" type="checkbox"> Reply to Priya</label>
+                <label class="list-group-item d-flex gap-2"><input class="form-check-input flex-shrink-0" type="checkbox"> Restock desk lamps</label>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Rich rows</h2></div>
+            <div class="card-body " data-demo>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0 d-flex align-items-center gap-3">
+                  <span class="avatar">RS</span>
+                  <div class="flex-grow-1"><div class="fw-medium">Rahul Sharma</div><small class="text-muted">Placed order #1042</small></div>
+                  <span class="num">₹2,450</span>
+                </li>
+                <li class="list-group-item px-0 d-flex align-items-center gap-3">
+                  <span class="avatar">PV</span>
+                  <div class="flex-grow-1"><div class="fw-medium">Priya Verma</div><small class="text-muted">Placed order #1041</small></div>
+                  <span class="num">₹1,120</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Text lists</h2></div>
+            <div class="card-body " data-demo>
+              <div class="row">
+                <div class="col-6"><ul class="mb-0"><li>Unordered</li><li>Second item</li><li>Third item</li></ul></div>
+                <div class="col-6"><ol class="mb-0"><li>Ordered</li><li>Second step</li><li>Third step</li></ol></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

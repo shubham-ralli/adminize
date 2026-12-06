@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popovers · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-popovers">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Popovers</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Popovers</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Small overlays with a title and a few lines of help. Click to open. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Directions</h2></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Top" data-bs-content="Opens above the button.">Top</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="popover" data-bs-placement="right" data-bs-title="Right" data-bs-content="Opens to the right.">Right</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-title="Bottom" data-bs-content="Opens below the button.">Bottom</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="popover" data-bs-placement="left" data-bs-title="Left" data-bs-content="Opens to the left.">Left</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Closes on next click</h2><span class="text-muted small">data-bs-trigger="focus"</span></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-primary" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-title="What is GST?" data-bs-content="Goods and Services Tax, added to every invoice at 5% for these products.">What is GST?</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">On an icon</h2></div>
+          <div class="card-body demo" data-demo>
+            <span>Conversion rate</span>
+            <button type="button" class="btn btn-link p-0 text-muted" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-content="Orders divided by visits in the selected period." aria-label="About conversion rate"><i class="bi bi-question-circle"></i></button>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

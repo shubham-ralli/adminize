@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cards · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-cards">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Cards</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Cards</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Containers for related content and actions. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+      <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Basic</h2></div>
+            <div class="card-body " data-demo>
+              <p class="text-muted mb-3">A card has a header, a body and an optional footer. Padding is the same everywhere.</p>
+              <a href="#" class="btn btn-light btn-sm">Learn more</a>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">With image</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none">
+                <img src="assets/images/screen-orders.jpg" class="card-img-top" alt="Orders page" loading="lazy">
+                <div class="card-body">
+                  <h3 class="card-title mb-1">Orders</h3>
+                  <p class="text-muted mb-0">Search, filter and export every order.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Stat</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card stat-card shadow-none">
+                <div class="card-body">
+                  <p class="stat-label">Revenue</p>
+                  <div class="stat-value">₹4,28,500</div>
+                  <span class="stat-trend text-success"><i class="bi bi-arrow-up-right"></i> 12.5%</span>
+                  <span class="stat-trend text-muted">vs last month</span>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Horizontal</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none overflow-hidden">
+                <div class="row g-0">
+                  <div class="col-sm-5"><img src="assets/images/screen-products.jpg" class="img-cover h-100" alt="Products page" loading="lazy"></div>
+                  <div class="col-sm-7">
+                    <div class="card-body">
+                      <h3 class="card-title mb-1">Products</h3>
+                      <p class="text-muted">Card grid with search, category filter and sorting.</p>
+                      <a href="products.html" class="btn btn-light btn-sm">Open</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Header and footer</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none">
+                <div class="card-header"><h3 class="card-title">Team members</h3><a href="users.html" class="small">View all</a></div>
+                <div class="card-body">
+                  <div class="avatar-group"><span class="avatar">RS</span><span class="avatar">PV</span><span class="avatar">AP</span><span class="avatar">+5</span></div>
+                </div>
+                <div class="card-footer"><span class="text-muted small">8 members</span><button type="button" class="btn btn-primary btn-sm">Invite</button></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

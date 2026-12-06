@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltips · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-tooltips">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Tooltips</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Tooltips</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">A short label that appears on hover or keyboard focus. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Directions</h2></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip on top">Top</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Tooltip on the right">Right</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Tooltip below">Bottom</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Tooltip on the left">Left</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Icon buttons</h2><span class="text-muted small">Every icon-only button needs one</span></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light btn-icon" aria-label="Edit" data-bs-toggle="tooltip" data-bs-title="Edit"><i class="bi bi-pencil"></i></button>
+            <button type="button" class="btn btn-light btn-icon" aria-label="Duplicate" data-bs-toggle="tooltip" data-bs-title="Duplicate"><i class="bi bi-copy"></i></button>
+            <button type="button" class="btn btn-light btn-icon text-danger" aria-label="Delete" data-bs-toggle="tooltip" data-bs-title="Delete"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">On text and a disabled button</h2><span class="text-muted small">Wrap disabled buttons</span></div>
+          <div class="card-body demo" data-demo>
+            <span>Stock: <abbr title="" data-bs-toggle="tooltip" data-bs-title="Stock keeping units across all warehouses" tabindex="0">142 SKUs</abbr></span>
+            <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Add a product first">
+              <button type="button" class="btn btn-primary" disabled>Publish</button>
+            </span>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

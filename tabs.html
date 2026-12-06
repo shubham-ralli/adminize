@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-tabs">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Tabs</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Tabs</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Switch between views of the same thing without leaving the page. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Underline</h2></div>
+          <div class="card-body " data-demo>
+            <ul class="nav nav-tabs mb-3" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tb-1-0" type="button" role="tab" aria-controls="tb-1-0" aria-selected="true">Overview</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tb-1-1" type="button" role="tab" aria-controls="tb-1-1" aria-selected="false">Orders</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tb-1-2" type="button" role="tab" aria-controls="tb-1-2" aria-selected="false">Settings</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="tb-1-0" role="tabpanel" tabindex="0">Overview: content for this tab.</div>
+              <div class="tab-pane fade" id="tb-1-1" role="tabpanel" tabindex="0">Orders: content for this tab.</div>
+              <div class="tab-pane fade" id="tb-1-2" role="tabpanel" tabindex="0">Settings: content for this tab.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Pills</h2></div>
+          <div class="card-body " data-demo>
+            <ul class="nav nav-pills mb-3" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tb-2-0" type="button" role="tab" aria-controls="tb-2-0" aria-selected="true">Overview</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tb-2-1" type="button" role="tab" aria-controls="tb-2-1" aria-selected="false">Orders</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tb-2-2" type="button" role="tab" aria-controls="tb-2-2" aria-selected="false">Settings</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="tb-2-0" role="tabpanel" tabindex="0">Overview: content for this tab.</div>
+              <div class="tab-pane fade" id="tb-2-1" role="tabpanel" tabindex="0">Orders: content for this tab.</div>
+              <div class="tab-pane fade" id="tb-2-2" role="tabpanel" tabindex="0">Settings: content for this tab.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">With icons</h2></div>
+          <div class="card-body " data-demo>
+            <ul class="nav nav-tabs mb-3" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tb-3-0" type="button" role="tab" aria-controls="tb-3-0" aria-selected="true"><i class="bi bi-grid"></i> Overview</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tb-3-1" type="button" role="tab" aria-controls="tb-3-1" aria-selected="false"><i class="bi bi-bag"></i> Orders</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tb-3-2" type="button" role="tab" aria-controls="tb-3-2" aria-selected="false"><i class="bi bi-gear"></i> Settings</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="tb-3-0" role="tabpanel" tabindex="0">Overview: content for this tab.</div>
+              <div class="tab-pane fade" id="tb-3-1" role="tabpanel" tabindex="0">Orders: content for this tab.</div>
+              <div class="tab-pane fade" id="tb-3-2" role="tabpanel" tabindex="0">Settings: content for this tab.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Vertical</h2></div>
+          <div class="card-body " data-demo>
+            <div class="row g-3">
+              <div class="col-sm-4">
+                <div class="nav nav-pills flex-column" role="tablist" aria-orientation="vertical">
+                  <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tb-v-0" type="button" role="tab" aria-controls="tb-v-0" aria-selected="true"><i class="bi bi-person"></i> Profile</button>
+                  <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tb-v-1" type="button" role="tab" aria-controls="tb-v-1" aria-selected="false"><i class="bi bi-bell"></i> Notifications</button>
+                  <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tb-v-2" type="button" role="tab" aria-controls="tb-v-2" aria-selected="false"><i class="bi bi-shield-lock"></i> Security</button>
+                </div>
+              </div>
+              <div class="col-sm-8 tab-content">
+                <div class="tab-pane fade show active" id="tb-v-0" role="tabpanel" tabindex="0">Profile settings go here.</div>
+                <div class="tab-pane fade" id="tb-v-1" role="tabpanel" tabindex="0">Notification settings go here.</div>
+                <div class="tab-pane fade" id="tb-v-2" role="tabpanel" tabindex="0">Security settings go here.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

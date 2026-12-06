@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notification · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-notifications">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Notification</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Notification</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Toasts confirm what just happened without blocking the page. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Live toasts</h2><span class="text-muted small">showToast(message, type)</span></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light" onclick="showToast('Settings saved')">Success toast</button>
+            <button type="button" class="btn btn-light" onclick="showToast('Payment failed. Try again.', 'danger')">Error toast</button>
+            <button type="button" class="btn btn-light" onclick="showToast('Export is ready to download.', 'primary')">Info toast</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Toast styles</h2><span class="text-muted small">Static examples</span></div>
+          <div class="card-body toast-stack" data-demo>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-body d-flex gap-3">
+                <span class="icon-box icon-box-sm text-success"><i class="bi bi-check-circle"></i></span>
+                <div class="flex-grow-1">
+                  <div class="fw-medium">Order shipped</div>
+                  <div class="text-muted small">Order #1038 is on its way.</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-body d-flex gap-3">
+                <span class="icon-box icon-box-sm text-danger"><i class="bi bi-x-circle"></i></span>
+                <div class="flex-grow-1">
+                  <div class="fw-medium">Upload failed</div>
+                  <div class="text-muted small">logo.png is larger than 2 MB.</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-body d-flex gap-3">
+                <span class="icon-box icon-box-sm text-warning"><i class="bi bi-exclamation-triangle"></i></span>
+                <div class="flex-grow-1">
+                  <div class="fw-medium">Low stock</div>
+                  <div class="text-muted small">Desk Lamp LED has 2 units left.</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+            <div class="toast show" role="status" aria-live="polite" aria-atomic="true">
+              <div class="toast-body d-flex gap-3">
+                <span class="icon-box icon-box-sm text-info"><i class="bi bi-trash"></i></span>
+                <div class="flex-grow-1">
+                  <div class="fw-medium">Product deleted</div>
+                  <div class="text-muted small">Ceramic Mug Set was removed.</div>
+                <div class="d-flex gap-2 mt-2">
+                  <button type="button" class="btn btn-sm btn-primary">Undo</button>
+                  <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="toast">Dismiss</button>
+                </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Solid</h2></div>
+          <div class="card-body toast-stack" data-demo>
+            <div class="toast show align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+              <div class="d-flex"><div class="toast-body">Changes saved.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+            </div>
+            <div class="toast show align-items-center text-bg-danger border-0" role="status" aria-live="polite" aria-atomic="true">
+              <div class="d-flex"><div class="toast-body">Something went wrong.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

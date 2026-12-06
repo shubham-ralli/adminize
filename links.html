@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Links · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-links">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Links</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Links</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Text that takes people to another page or place. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Default</h2></div>
+          <div class="card-body " data-demo>
+            <p class="mb-0">Read the <a href="faq.html">FAQ</a> or go back to the <a href="index.html">dashboard</a>.</p>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Styles</h2></div>
+          <div class="card-body demo" data-demo>
+            <a href="#">Default link</a>
+            <a href="#" class="link-muted">Muted link</a>
+            <a href="#" class="link-underline">Always underlined</a>
+            <a href="#" class="link-danger">Danger link</a>
+            <a href="#" class="link-arrow">View all orders <i class="bi bi-arrow-right"></i></a>
+            <a href="https://pixellize.io" target="_blank" rel="noopener">External link <i class="bi bi-box-arrow-up-right small"></i></a>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Whole card is a link</h2><span class="text-muted small">.stretched-link</span></div>
+          <div class="card-body " data-demo>
+            <div class="card shadow-none position-relative" style="max-width: 360px">
+              <div class="card-body">
+                <h3 class="card-title mb-1">Order #1042</h3>
+                <p class="text-muted mb-0">Rahul Sharma · ₹2,450</p>
+                <a href="order-detail.html" class="stretched-link"><span class="visually-hidden">Open order #1042</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

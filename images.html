@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-images">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Images</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Images</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Responsive images with rounded corners, borders, captions and fixed ratios. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Responsive</h2><span class="text-muted small">.img-fluid</span></div>
+            <div class="card-body " data-demo>
+              <img src="assets/images/screen-index.jpg" class="img-fluid" alt="Dashboard" loading="lazy">
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Rounded and bordered</h2><span class="text-muted small">.rounded-3 .border</span></div>
+            <div class="card-body " data-demo>
+              <img src="assets/images/screen-orders.jpg" class="img-fluid rounded-3 border" alt="Orders page" loading="lazy">
+            </div>
+          </div>
+      </div>
+      </div>
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">With caption</h2></div>
+            <div class="card-body " data-demo>
+              <figure class="figure mb-0">
+                <img src="assets/images/screen-pricing-tables.jpg" class="figure-img img-fluid rounded-3 border" alt="Pricing page" loading="lazy">
+                <figcaption class="figure-caption">Pricing page with a monthly / yearly switch.</figcaption>
+              </figure>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Thumbnails</h2><span class="text-muted small">.img-thumb</span></div>
+            <div class="card-body " data-demo>
+              <div class="d-flex flex-wrap gap-2">
+                <img src="assets/images/screen-index.jpg" class="img-thumb" alt="Dashboard" loading="lazy">
+                <img src="assets/images/screen-orders.jpg" class="img-thumb" alt="Orders" loading="lazy">
+                <img src="assets/images/screen-products.jpg" class="img-thumb" alt="Products" loading="lazy">
+                <img src="assets/images/screen-form-layout.jpg" class="img-thumb" alt="Form layout" loading="lazy">
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Fixed ratios</h2><span class="text-muted small">.ratio + .img-cover</span></div>
+          <div class="card-body " data-demo>
+            <div class="row g-3">
+              <div class="col-sm-4"><div class="ratio ratio-1x1"><img src="assets/images/screen-data-tables.jpg" class="img-cover rounded-3" alt="Data tables, square crop" loading="lazy"></div><small class="text-muted">1:1</small></div>
+              <div class="col-sm-4"><div class="ratio ratio-4x3"><img src="assets/images/screen-data-tables.jpg" class="img-cover rounded-3" alt="Data tables, 4:3 crop" loading="lazy"></div><small class="text-muted">4:3</small></div>
+              <div class="col-sm-4"><div class="ratio ratio-16x9"><img src="assets/images/screen-data-tables.jpg" class="img-cover rounded-3" alt="Data tables, 16:9 crop" loading="lazy"></div><small class="text-muted">16:9</small></div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

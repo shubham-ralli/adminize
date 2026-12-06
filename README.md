@@ -27,13 +27,13 @@ Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. 
 | `users.html` | Roles + team members + invite modal |
 | `settings.html` | General / Notifications / Security tabs |
 | `profile.html` | Profile with activity and edit tabs |
+| UI Elements (21 pages) | `alerts`, `avatars`, `badges`, `breadcrumb`, `buttons`, `cards`, `carousel`, `dialogs`, `dropdowns`, `images`, `links`, `list`, `notifications`, `pagination`, `popovers`, `progress-bar`, `ribbons`, `spinners`, `tabs`, `tooltips`, `videos` `.html`. Every demo card has a **Code** button to copy its HTML |
 | `faq.html` | FAQ in three styles: spaced accordion with search, two-column accordion, open answers with a contact box |
 | `pricing-tables.html` | Pricing: plans with a monthly/yearly switch, one-time licenses, compact four-plan row |
 | `basic-tables.html` | Static tables in five styles: default, hover with actions, striped compact, without header, bordered |
 | `data-tables.html` | Three data tables: search, sortable columns, rows per page, filters, selection, actions, CSV download |
 | `form-elements.html` | Every form control: inputs, selects, searchable select, textarea, states, input groups, file, checkbox/radio, switches, drag & drop zone |
 | `form-layout.html` | Form layouts: basic, with icons, contact form, sectioned form with option cards |
-| `components.html` | UI kit: every color, button, badge, form and table style |
 | `blank.html` | Starter for new pages |
 | `login.html`, `register.html`, `forgot-password.html`, `verify-otp.html`, `404.html` | Pages without sidebar (`verify-otp.html`: 6-digit code with paste, autofill and resend timer) |
 
@@ -44,7 +44,7 @@ js/layout.js      shared sidebar, topbar, footer + saved theme
 js/app.js         dark mode, sidebar collapse, delete confirm, toasts, validation
 js/dashboard.js   Chart.js charts (dashboard only)
 js/table.js       live search, filters, pagination for tables (TableKit)
-js/components.js  "Code" buttons on the UI Components page
+js/code-preview.js  "Code" buttons on the UI Elements pages
 
 css/vendor/       third-party CSS (do not edit; override in css/style.css)
   bootstrap.min.css           Bootstrap 5.3.3

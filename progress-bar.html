@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progressbar · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-progress-bar">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Progressbar</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Progressbar</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Shows how far a task has come. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Basic</h2></div>
+          <div class="card-body d-grid gap-3" data-demo>
+            <div class="progress" role="progressbar" aria-label="Progress" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 25%"></div></div>
+            <div class="progress" role="progressbar" aria-label="Progress" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 50%"></div></div>
+            <div class="progress" role="progressbar" aria-label="Progress" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 75%"></div></div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Heights</h2></div>
+          <div class="card-body d-grid gap-3" data-demo>
+            <div class="progress" style="height: 4px" role="progressbar" aria-label="Progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 60%"></div></div>
+            <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 60%"></div></div>
+            <div class="progress" style="height: 16px" role="progressbar" aria-label="Progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 60%"></div></div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">With label</h2></div>
+          <div class="card-body d-grid gap-3" data-demo>
+            <div>
+              <div class="d-flex justify-content-between small mb-1"><span>Monthly goal</span><span class="num">72%</span></div>
+              <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 72%"></div></div>
+            </div>
+            <div class="progress" style="height: 16px" role="progressbar" aria-label="Progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 64%">64%</div></div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Colors</h2><span class="text-muted small">Use for meaning: good, warning, problem</span></div>
+          <div class="card-body d-grid gap-3" data-demo>
+            <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-success" style="width: 90%"></div></div>
+            <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-warning" style="width: 55%"></div></div>
+            <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-danger" style="width: 30%"></div></div>
+            <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-info" style="width: 70%"></div></div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Stacked</h2></div>
+          <div class="card-body d-grid gap-2" data-demo>
+            <div class="progress-stacked" style="height: 12px">
+              <div class="progress" role="progressbar" aria-label="Paid" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%"><div class="progress-bar"></div></div>
+              <div class="progress" role="progressbar" aria-label="Pending" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%"><div class="progress-bar bg-warning"></div></div>
+              <div class="progress" role="progressbar" aria-label="Failed" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" style="width: 15%"><div class="progress-bar bg-danger"></div></div>
+            </div>
+            <div class="d-flex gap-3 small text-muted"><span>Paid 60%</span><span>Pending 25%</span><span>Failed 15%</span></div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">In progress (animated)</h2><span class="text-muted small">Only while something is really running</span></div>
+          <div class="card-body " data-demo>
+            <div class="progress" style="height: 8px" role="progressbar" aria-label="Progress" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 45%"></div></div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

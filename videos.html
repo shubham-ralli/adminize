@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-videos">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Videos</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Videos</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Responsive video players in fixed ratios. The sample video is stored in the project. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+      <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">16:9</h2></div>
+            <div class="card-body " data-demo>
+              <div class="ratio ratio-16x9"><video class="rounded-3" controls muted playsinline preload="metadata" poster="assets/video/adminize-tour-poster.jpg"><source src="assets/video/adminize-tour.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">4:3</h2></div>
+            <div class="card-body " data-demo>
+              <div class="ratio ratio-4x3"><video class="rounded-3" controls muted playsinline preload="metadata" poster="assets/video/adminize-tour-poster.jpg"><source src="assets/video/adminize-tour.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+            </div>
+          </div>
+      </div>
+      </div>
+      <div class="row g-4 mb-4">
+      <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">21:9</h2></div>
+            <div class="card-body " data-demo>
+              <div class="ratio ratio-21x9"><video class="rounded-3" controls muted playsinline preload="metadata" poster="assets/video/adminize-tour-poster.jpg"><source src="assets/video/adminize-tour.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+            </div>
+          </div>
+      </div>
+      <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">1:1</h2></div>
+            <div class="card-body " data-demo>
+              <div class="ratio ratio-1x1"><video class="rounded-3" controls muted playsinline preload="metadata" poster="assets/video/adminize-tour-poster.jpg"><source src="assets/video/adminize-tour.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+            </div>
+          </div>
+      </div>
+      </div>
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Embed from YouTube</h2><span class="text-muted small">Code only, not loaded here</span></div>
+          <div class="card-body d-none" data-demo>
+            <!-- Needs internet. Replace VIDEO_ID with your video. -->
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Video" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

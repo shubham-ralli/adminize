@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropdowns · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-dropdowns">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dropdowns</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Dropdowns</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Menus that open from a button for extra actions or choices. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Basic</h2></div>
+          <div class="card-body demo" data-demo>
+            <div class="dropdown">
+              <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions <i class="bi bi-chevron-down small"></i></button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Duplicate</a></li>
+                <li><a class="dropdown-item" href="#">Archive</a></li>
+              </ul>
+            </div>
+            <div class="dropdown">
+              <button class="btn btn-primary" type="button" data-bs-toggle="dropdown" aria-expanded="false">Create <i class="bi bi-chevron-down small"></i></button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="orders.html#addOrderModal">Order</a></li>
+                <li><a class="dropdown-item" href="product-add.html">Product</a></li>
+                <li><a class="dropdown-item" href="customers.html">Customer</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">With icons, header and divider</h2></div>
+          <div class="card-body demo" data-demo>
+            <div class="dropdown">
+              <button class="btn btn-light btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><i class="bi bi-three-dots"></i></button>
+              <ul class="dropdown-menu">
+                <li><h6 class="dropdown-header">Order #1042</h6></li>
+                <li><a class="dropdown-item" href="order-detail.html"><i class="bi bi-eye me-2"></i>View</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-printer me-2"></i>Print invoice</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Directions</h2></div>
+          <div class="card-body demo" data-demo>
+            <div class="dropup"><button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-up"></i> Up</button>
+              <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">One</a></li><li><a class="dropdown-item" href="#">Two</a></li></ul></div>
+            <div class="dropend"><button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-right"></i> Right</button>
+              <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">One</a></li><li><a class="dropdown-item" href="#">Two</a></li></ul></div>
+            <div class="dropstart"><button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-left"></i> Left</button>
+              <ul class="dropdown-menu"><li><a class="dropdown-item" href="#">One</a></li><li><a class="dropdown-item" href="#">Two</a></li></ul></div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Split button</h2></div>
+          <div class="card-body demo" data-demo>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" data-toast="Saved">Save</button>
+              <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">More save options</span></button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Save as draft</a></li>
+                <li><a class="dropdown-item" href="#">Save and publish</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">With checkboxes</h2></div>
+          <div class="card-body demo" data-demo>
+            <div class="dropdown">
+              <button class="btn btn-light" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><i class="bi bi-layout-three-columns"></i> Columns</button>
+              <div class="dropdown-menu p-2" style="min-width: 200px">
+                <label class="dropdown-item d-flex gap-2"><input class="form-check-input" type="checkbox" checked> Customer</label>
+                <label class="dropdown-item d-flex gap-2"><input class="form-check-input" type="checkbox" checked> Date</label>
+                <label class="dropdown-item d-flex gap-2"><input class="form-check-input" type="checkbox"> Payment</label>
+                <label class="dropdown-item d-flex gap-2"><input class="form-check-input" type="checkbox" checked> Status</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

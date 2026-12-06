@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Adminize — components.js (UI Components page only)
+   Adminize — code-preview.js (UI Elements pages)
    Adds a "Code" button to every card that has a [data-demo] block. The code
    shown is the demo's own HTML, so it never goes out of date.
    Runs before DOMContentLoaded, so it captures the HTML before other scripts

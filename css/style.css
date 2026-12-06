@@ -1114,3 +1114,98 @@ fieldset > legend.form-label { float: none; width: auto; margin-bottom: .375rem;
 .error-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1rem; }
 .error-foot { color: var(--app-muted); font-size: .8125rem; text-align: center; }
 
+
+/* UI Elements pages ----------------------------------------------------------- */
+/* Avatar with status dot, square avatar */
+.avatar-wrap { position: relative; display: inline-flex; }
+.avatar-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--app-muted);
+  box-shadow: 0 0 0 2px var(--app-surface);
+}
+.avatar-lg + .avatar-status, .avatar-xl + .avatar-status { width: 14px; height: 14px; }
+.avatar-status.is-online { background: var(--bs-success); }
+.avatar-status.is-busy { background: var(--bs-danger); }
+.avatar-status.is-away { background: var(--bs-warning); }
+.avatar-square { border-radius: var(--app-radius-sm); }
+
+/* Badge with a leading dot */
+.badge-dot::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: .375rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+/* Breadcrumb inside a light bar */
+.breadcrumb-bar { padding: .625rem 1rem; border-radius: var(--app-radius-sm); background: var(--app-surface-2); }
+
+/* Images */
+.img-cover { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.img-thumb { width: 120px; height: 80px; padding: 4px; object-fit: cover; object-position: top left; border: 1px solid var(--app-border); border-radius: var(--app-radius-sm); background: var(--app-surface); }
+.carousel { border-radius: var(--app-radius-sm); overflow: hidden; }
+.carousel-caption { left: 0; right: 0; bottom: 0; padding: 2rem 1rem 1rem; background: linear-gradient(transparent, rgb(0 0 0 / .65)); }
+.carousel-indicators { margin-bottom: .5rem; }
+
+/* Links */
+.link-muted { color: var(--app-text-2); }
+.link-muted:hover { color: var(--app-text); }
+.link-underline { text-decoration: underline; text-underline-offset: 3px; }
+.link-danger { color: var(--bs-danger); }
+.link-arrow { display: inline-flex; align-items: center; gap: .375rem; font-weight: 500; }
+.link-arrow i { transition: transform .15s var(--app-ease); }
+.link-arrow:hover i { transform: translateX(3px); }
+
+/* List group in brand colors */
+.list-group {
+  --bs-list-group-color: var(--app-text);
+  --bs-list-group-action-hover-bg: var(--app-surface-2);
+  --bs-list-group-action-hover-color: var(--app-text);
+  --bs-list-group-active-bg: var(--app-surface-2);
+  --bs-list-group-active-color: var(--app-text);
+  --bs-list-group-active-border-color: var(--app-border);
+  --bs-list-group-border-radius: var(--app-radius-sm);
+}
+.list-group-item.active { font-weight: 500; box-shadow: inset 2px 0 0 var(--app-link); }
+
+/* Toasts shown inline on the Notification page */
+.toast { --bs-toast-bg: var(--app-surface); --bs-toast-border-color: var(--app-border); --bs-toast-box-shadow: var(--app-shadow-float); --bs-toast-border-radius: var(--app-radius-sm); }
+.toast-stack { display: grid; gap: .75rem; justify-items: start; }
+.toast-stack .toast { width: 100%; max-width: 350px; }
+
+/* Loading placeholder */
+.loading-box {
+  display: grid;
+  place-items: center;
+  gap: .75rem;
+  min-height: 160px;
+  border: 1px dashed var(--app-border-input);
+  border-radius: var(--app-radius-sm);
+}
+
+/* Ribbons */
+.ribbon-box { position: relative; overflow: hidden; }
+.ribbon { position: absolute; z-index: 1; color: #fff; font-size: .75rem; font-weight: 500; background: var(--app-primary); }
+.ribbon-corner {            /* diagonal band across the top-right corner */
+  top: 14px;
+  right: -34px;
+  width: 120px;
+  padding: .25rem 0;
+  text-align: center;
+  transform: rotate(45deg);
+}
+.ribbon-tag { top: 1rem; right: 0; padding: .25rem .75rem; border-radius: 4px 0 0 4px; }
+.ribbon-bookmark { top: 0; right: 1rem; padding: .5rem .5rem .75rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+.ribbon-bar { position: static; display: block; padding: .375rem 1.25rem; background: var(--bs-success); }
+.ribbon-box .card-body { padding-right: 3.5rem; }
+/* Card header: a short note sits on the right, next to any buttons */
+.card-header > .card-title + .text-muted { margin-left: auto; }

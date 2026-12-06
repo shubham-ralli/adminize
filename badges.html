@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badge · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-badges">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Badge</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Badge</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Small labels for status, counts and categories. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Soft</h2><span class="text-muted small">.badge-soft-*</span></div>
+          <div class="card-body demo" data-demo>
+            <span class="badge badge-soft-primary">Primary</span>
+            <span class="badge badge-soft-success">Success</span>
+            <span class="badge badge-soft-warning">Warning</span>
+            <span class="badge badge-soft-danger">Danger</span>
+            <span class="badge badge-soft-info">Info</span>
+            <span class="badge badge-soft-secondary">Secondary</span>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Solid</h2><span class="text-muted small">.text-bg-*</span></div>
+          <div class="card-body demo" data-demo>
+            <span class="badge text-bg-primary">Primary</span>
+            <span class="badge text-bg-success">Success</span>
+            <span class="badge text-bg-warning">Warning</span>
+            <span class="badge text-bg-danger">Danger</span>
+            <span class="badge text-bg-info">Info</span>
+            <span class="badge text-bg-secondary">Secondary</span>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">With icon or dot</h2></div>
+          <div class="card-body demo" data-demo>
+            <span class="badge badge-soft-success"><i class="bi bi-check2"></i> Paid</span>
+            <span class="badge badge-soft-warning"><i class="bi bi-clock"></i> Pending</span>
+            <span class="badge badge-soft-danger"><i class="bi bi-x"></i> Failed</span>
+            <span class="badge badge-dot badge-soft-success">Online</span>
+            <span class="badge badge-dot badge-soft-secondary">Offline</span>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Counts</h2></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light">Inbox <span class="badge text-bg-primary">4</span></button>
+            <button type="button" class="btn btn-light btn-icon" aria-label="Notifications, 3 new">
+              <i class="bi bi-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">3</span>
+            </button>
+            <span class="badge badge-soft-secondary num">128</span>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Pill</h2></div>
+          <div class="card-body demo" data-demo>
+            <span class="badge rounded-pill badge-soft-primary">Design</span>
+            <span class="badge rounded-pill badge-soft-info">Marketing</span>
+            <span class="badge rounded-pill badge-soft-secondary">Internal</span>
+          </div>
+        </div>
+
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ribbons · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-ribbons">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Ribbons</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Ribbons</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">A label on the edge of a card to point out one thing, like a new or popular item. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+      <div class="row g-4 mb-4">
+      <div class="col-md-6 col-xl-3">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Corner</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none ribbon-box">
+                <span class="ribbon ribbon-corner">New</span>
+                <div class="card-body"><h3 class="card-title mb-1">Smart Watch Pro</h3><p class="text-muted mb-0 num">₹5,499</p></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Tag</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none ribbon-box">
+                <span class="ribbon ribbon-tag">Popular</span>
+                <div class="card-body"><h3 class="card-title mb-1">Growth plan</h3><p class="text-muted mb-0 num">₹1,299/mo</p></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Bookmark</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none ribbon-box">
+                <span class="ribbon ribbon-bookmark"><i class="bi bi-star-fill"></i><span class="visually-hidden">Featured</span></span>
+                <div class="card-body"><h3 class="card-title mb-1">Featured product</h3><p class="text-muted mb-0">Pinned to the top</p></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-6 col-xl-3">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Bar</h2></div>
+            <div class="card-body " data-demo>
+              <div class="card shadow-none ribbon-box">
+                <span class="ribbon ribbon-bar">20% off this week</span>
+                <div class="card-body"><h3 class="card-title mb-1">Travel Backpack</h3><p class="text-muted mb-0 num">₹1,439</p></div>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>

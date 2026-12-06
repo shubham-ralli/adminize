@@ -347,6 +347,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     syncThemeIcon();
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+    document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new bootstrap.Popover(el));
     // The code was just sent, so the resend button starts on its timer
     document.querySelectorAll('[data-resend]').forEach(countdown);
 

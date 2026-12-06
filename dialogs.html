@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dialogs · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="ui-dialogs">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dialogs</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">UI Elements</li>
+              <li class="breadcrumb-item active" aria-current="page">Dialogs</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <p class="text-muted mb-4">Modal dialogs for focused tasks. Esc or the close button dismisses them. Click <strong>Code</strong> on a card to copy its HTML.</p>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Types</h2></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-basic">Default</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-top">Top aligned</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-scroll">Scrollable</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-static">Static backdrop</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Sizes</h2></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-sm">Small</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-lg">Large</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-xl">Extra large</button>
+            <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#dlg-full">Full screen</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Confirm before deleting</h2><span class="text-muted small">Shared confirm (data-confirm)</span></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-outline-danger" data-confirm="This order will be deleted. This cannot be undone."><i class="bi bi-trash"></i> Delete order</button>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header"><h2 class="card-title">Form in a dialog</h2></div>
+          <div class="card-body demo" data-demo>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dlg-form"><i class="bi bi-plus-lg"></i> Add customer</button>
+          </div>
+        </div>
+
+<div class="modal fade" id="dlg-basic" tabindex="-1" aria-labelledby="dlg-basic-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-basic-title">Default dialog</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">Use a dialog for a short task that needs focus, like confirming or editing one thing.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-top" tabindex="-1" aria-labelledby="dlg-top-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-top-title">Top aligned dialog</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">This one opens near the top of the screen.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-scroll" tabindex="-1" aria-labelledby="dlg-scroll-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-scroll-title">Terms of service</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p>Section 1. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 2. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 3. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 4. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 5. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 6. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 7. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 8. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 9. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 10. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 11. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p><p>Section 12. Orders, refunds and payouts are listed by date. Scroll inside the dialog to read the rest; the header and footer stay in place.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-static" tabindex="-1" aria-labelledby="dlg-static-title" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-static-title">Unsaved changes</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">Clicking outside does not close this dialog. Choose an action.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-sm" tabindex="-1" aria-labelledby="dlg-sm-title" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-sm-title">Small dialog</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">300px wide.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-lg" tabindex="-1" aria-labelledby="dlg-lg-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-lg-title">Large dialog</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">800px wide, for forms with two columns.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-xl" tabindex="-1" aria-labelledby="dlg-xl-title" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-xl-title">Extra large dialog</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">1140px wide, for previews and tables.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-full" tabindex="-1" aria-labelledby="dlg-full-title" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-full-title">Full screen dialog</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0">Covers the whole screen.</p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Saved">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="dlg-form" tabindex="-1" aria-labelledby="dlg-form-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content needs-validation" novalidate data-demo-submit="Customer added">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="dlg-form-title">Add customer</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="dlg-name">Name</label>
+        <input class="form-control mb-3" id="dlg-name" required>
+        <label class="form-label" for="dlg-email">Email</label>
+        <input class="form-control" id="dlg-email" type="email" required>
+        <div class="invalid-feedback">Enter a valid email.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/code-preview.js"></script>
+</body>
+</html>
