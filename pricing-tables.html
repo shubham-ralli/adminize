@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing Tables · Adminize</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/vendor/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/layout.js"></script>
+</head>
+<body data-page="pricing-tables">
+<div class="app">
+  <div data-include="sidebar"></div>
+  <div class="app-main">
+    <div data-include="topbar"></div>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Pricing Tables</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+              <li class="breadcrumb-item">Pages</li>
+              <li class="breadcrumb-item active" aria-current="page">Pricing Tables</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Subscription plans with monthly / yearly switch -->
+      <section class="mb-5" data-billing>
+        <div class="text-center mb-4">
+          <h2 class="h3 mb-2">Plans for every size of store</h2>
+          <p class="text-muted mb-4">Start small and upgrade when your orders grow. Prices include GST.</p>
+          <div class="btn-group" role="group" aria-label="Billing period">
+            <input type="radio" class="btn-check" name="billing" id="billing-monthly" value="monthly" checked>
+            <label class="btn btn-outline-primary" for="billing-monthly">Monthly</label>
+            <input type="radio" class="btn-check" name="billing" id="billing-yearly" value="yearly">
+            <label class="btn btn-outline-primary" for="billing-yearly">Yearly <span class="badge badge-soft-success ms-1">2 months free</span></label>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="card-title">Starter</h3>
+                </div>
+                <p class="text-muted mb-4">For a new store getting its first orders</p>
+                <div class="price-row">
+                  <span class="price num" data-price-monthly="₹499" data-price-yearly="₹4,990">₹499</span>
+                  <span class="text-muted" data-period>/month</span>
+                </div>
+                <p class="small text-muted mt-2 mb-4" data-billing-note data-monthly="Billed monthly, cancel anytime" data-yearly="Billed yearly, 2 months free">Billed monthly, cancel anytime</p>
+                <button class="btn btn-light w-100 mb-4" data-toast="Starter plan selected. Connect your checkout here.">Choose Starter</button>
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Up to 100 orders a month</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>1 staff account</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>500 products</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>UPI and card payments</span></li>
+                  <li class="is-off"><i class="bi bi-dash" aria-hidden="true"></i><span>Abandoned cart emails<span class="visually-hidden"> (not included)</span></span></li>
+                  <li class="is-off"><i class="bi bi-dash" aria-hidden="true"></i><span>Priority support<span class="visually-hidden"> (not included)</span></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card pricing-card is-featured">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="card-title">Growth</h3><span class="badge badge-soft-primary">Most popular</span>
+                </div>
+                <p class="text-muted mb-4">For stores selling every day</p>
+                <div class="price-row">
+                  <span class="price num" data-price-monthly="₹1,299" data-price-yearly="₹12,990">₹1,299</span>
+                  <span class="text-muted" data-period>/month</span>
+                </div>
+                <p class="small text-muted mt-2 mb-4" data-billing-note data-monthly="Billed monthly, cancel anytime" data-yearly="Billed yearly, 2 months free">Billed monthly, cancel anytime</p>
+                <button class="btn btn-primary w-100 mb-4" data-toast="Growth plan selected. Connect your checkout here.">Choose Growth</button>
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Up to 2,000 orders a month</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>5 staff accounts</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited products</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>UPI, card and COD</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Abandoned cart emails</span></li>
+                  <li class="is-off"><i class="bi bi-dash" aria-hidden="true"></i><span>Priority support<span class="visually-hidden"> (not included)</span></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h3 class="card-title">Business</h3>
+                </div>
+                <p class="text-muted mb-4">For teams and more than one warehouse</p>
+                <div class="price-row">
+                  <span class="price num" data-price-monthly="₹2,999" data-price-yearly="₹29,990">₹2,999</span>
+                  <span class="text-muted" data-period>/month</span>
+                </div>
+                <p class="small text-muted mt-2 mb-4" data-billing-note data-monthly="Billed monthly, cancel anytime" data-yearly="Billed yearly, 2 months free">Billed monthly, cancel anytime</p>
+                <button class="btn btn-light w-100 mb-4" data-toast="Business plan selected. Connect your checkout here.">Choose Business</button>
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited orders</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>15 staff accounts</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited products</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>All payment methods</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Abandoned cart emails</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Priority support</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- One-time licenses -->
+      <section class="mb-5">
+        <h2 class="h5 mb-1">One-time license</h2>
+        <p class="text-muted mb-4">Pay once, use the template forever.</p>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <h3 class="card-title mb-1">Personal</h3>
+                <p class="text-muted mb-4">One project, for yourself</p>
+                <div class="price-row mb-4"><span class="price num">₹4,999</span><span class="text-muted">one time</span></div>
+                <ul class="plan-features mb-4">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>1 project</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>All 20+ pages</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>6 months of updates</span></li>
+                  <li class="is-off"><i class="bi bi-dash" aria-hidden="true"></i><span>Commercial client work<span class="visually-hidden"> (not included)</span></span></li>
+                </ul>
+                <button class="btn btn-light w-100 mt-auto" data-toast="Personal license selected. Connect your checkout here.">Buy Personal</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card pricing-card is-featured">
+              <div class="card-body">
+                <h3 class="card-title mb-1">Professional</h3>
+                <p class="text-muted mb-4">Client work and commercial use</p>
+                <div class="price-row mb-4"><span class="price num">₹14,999</span><span class="text-muted">one time</span></div>
+                <ul class="plan-features mb-4">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>5 projects</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>All 20+ pages</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>1 year of updates</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Commercial client work</span></li>
+                </ul>
+                <button class="btn btn-primary w-100 mt-auto" data-toast="Professional license selected. Connect your checkout here.">Buy Professional</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <h3 class="card-title mb-1">Agency</h3>
+                <p class="text-muted mb-4">Unlimited projects for your team</p>
+                <div class="price-row mb-4"><span class="price num">₹39,999</span><span class="text-muted">one time</span></div>
+                <ul class="plan-features mb-4">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited projects</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>All 20+ pages</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Lifetime updates</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Commercial client work</span></li>
+                </ul>
+                <button class="btn btn-light w-100 mt-auto" data-toast="Agency license selected. Connect your checkout here.">Buy Agency</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact plans -->
+      <section>
+        <h2 class="h5 mb-1">Compact plans</h2>
+        <p class="text-muted mb-4">Four plans in a row, with the current plan marked.</p>
+        <div class="row g-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1"><h3 class="card-title">Free</h3></div>
+                <p class="text-muted small mb-3">To try the dashboard</p>
+                <div class="price-row mb-1"><span class="price price-sm num">₹0</span></div>
+                <p class="small text-muted mb-3">Free forever</p>
+                <button class="btn btn-light w-100" disabled>Current plan</button>
+                <hr class="my-4">
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>1 store</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>50 orders a month</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Basic reports</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card pricing-card is-featured">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1"><h3 class="card-title">Pro</h3><span class="badge badge-soft-primary">Recommended</span></div>
+                <p class="text-muted small mb-3">For a growing store</p>
+                <div class="price-row mb-1"><span class="price price-sm num">₹999</span></div>
+                <p class="small text-muted mb-3">per year</p>
+                <button class="btn btn-primary w-100" data-toast="Free trial started for Pro">Start free trial</button>
+                <hr class="my-4">
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>1 store</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited orders</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Full reports</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Export to CSV</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1"><h3 class="card-title">Team</h3></div>
+                <p class="text-muted small mb-3">Everyone in one place</p>
+                <div class="price-row mb-1"><span class="price price-sm num">₹2,999</span></div>
+                <p class="small text-muted mb-3">per year</p>
+                <button class="btn btn-light w-100" data-toast="Team: start free trial">Start free trial</button>
+                <hr class="my-4">
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>3 stores</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited orders</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Roles and permissions</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Activity log</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card pricing-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-1"><h3 class="card-title">Enterprise</h3></div>
+                <p class="text-muted small mb-3">For large catalogs</p>
+                <div class="price-row mb-1"><span class="price price-sm">Custom</span></div>
+                <p class="small text-muted mb-3">Talk to us for a quote</p>
+                <button class="btn btn-light w-100" data-toast="Enterprise: contact sales">Contact sales</button>
+                <hr class="my-4">
+                <ul class="plan-features">
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Unlimited stores</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Single sign-on</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Dedicated manager</span></li>
+                  <li><i class="bi bi-check2" aria-hidden="true"></i><span>Custom contract</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-include="footer"></div>
+  </div>
+</div>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

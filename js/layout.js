@@ -35,7 +35,7 @@
     { label: 'Admin' },
     { page: 'users',      href: 'users.html',      icon: 'person-gear',        text: 'Users & Roles' },
     { page: 'settings',   href: 'settings.html',   icon: 'gear',               text: 'Settings' },
-    { label: 'Pages' },
+    { label: 'Others' },
     { page: 'profile',    href: 'profile.html',    icon: 'person-circle',      text: 'Profile' },
     { page: 'components', href: 'components.html', icon: 'palette',            text: 'UI Components' },
     { icon: 'ui-checks', text: 'Forms', children: [
@@ -46,13 +46,17 @@
       { page: 'basic-tables', href: 'basic-tables.html', text: 'Basic Tables' },
       { page: 'data-tables',  href: 'data-tables.html',  text: 'Data Tables' }
     ] },
-    { page: 'blank',      href: 'blank.html',      icon: 'file-earmark',       text: 'Blank Page' },
+    { icon: 'files', text: 'Pages', children: [
+      { page: 'pricing-tables', href: 'pricing-tables.html', text: 'Pricing Tables' },
+      { page: 'faq',            href: 'faq.html',            text: 'FAQ' },
+      { page: '404',            href: '404.html',            text: 'Error 404' },
+      { page: 'blank',          href: 'blank.html',          text: 'Blank Page' }
+    ] },
     { icon: 'shield-lock', text: 'Authentication', children: [
       { page: 'login',    href: 'login.html',    text: 'Login' },
       { page: 'register', href: 'register.html', text: 'Register' },
       { page: 'forgot-password', href: 'forgot-password.html', text: 'Forgot Password' },
-      { page: 'verify-otp', href: 'verify-otp.html', text: 'OTP Verification' },
-      { page: '404',      href: '404.html',      text: 'Error 404' }
+      { page: 'verify-otp', href: 'verify-otp.html', text: 'OTP Verification' }
     ] }
   ];
 

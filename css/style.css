@@ -1034,3 +1034,83 @@ fieldset > legend.form-label { float: none; width: auto; margin-bottom: .375rem;
   font-size: .8125rem;
   white-space: nowrap;
 }
+
+/* Pricing -------------------------------------------------------------------- */
+.pricing-card { height: 100%; }
+.pricing-card .card-body { display: flex; flex-direction: column; padding: 1.5rem; }
+/* The recommended plan: accent hairline, nothing louder */
+.pricing-card.is-featured { border-color: var(--app-link); box-shadow: inset 0 0 0 1px var(--app-link), var(--app-shadow); }
+.price-row { display: flex; align-items: baseline; gap: .375rem; }
+.price { font-size: 2.25rem; font-weight: 500; line-height: 1; letter-spacing: -.02em; }
+.price-sm { font-size: 1.75rem; }
+.plan-features { display: grid; gap: .625rem; margin: 0; padding: 0; list-style: none; }
+.plan-features li { display: flex; gap: .625rem; align-items: flex-start; }
+.plan-features i { flex-shrink: 0; color: var(--bs-success); }
+.plan-features .is-off { color: var(--app-muted); }
+.plan-features .is-off i { color: var(--app-muted); }
+
+/* Accordion / FAQ ------------------------------------------------------------- */
+.accordion {
+  --bs-accordion-bg: var(--app-surface);
+  --bs-accordion-color: var(--app-text-2);
+  --bs-accordion-border-color: var(--app-border);
+  --bs-accordion-border-radius: var(--app-radius);
+  --bs-accordion-inner-border-radius: calc(var(--app-radius) - 1px);
+  --bs-accordion-btn-color: var(--app-text);
+  --bs-accordion-btn-padding-x: 1.25rem;
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-btn-focus-box-shadow: inset 0 0 0 2px var(--app-link);
+  --bs-accordion-active-color: var(--app-text);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-body-padding-x: 1.25rem;
+  --bs-accordion-body-padding-y: 0 1.25rem;
+}
+.accordion-button { font-weight: 500; font-size: .9375rem; }
+.accordion-button:not(.collapsed) { box-shadow: none; }
+.accordion-body { padding: 0 1.25rem 1.25rem; line-height: 1.6; }
+/* Spaced: every question is its own rounded box */
+.accordion-spaced { display: grid; gap: .75rem; }
+.accordion-spaced .accordion-item,
+.accordion-spaced .accordion-item:not(:first-of-type) {
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  overflow: hidden;
+}
+.accordion-spaced .accordion-button { border-radius: 0 !important; }
+.accordion-flush .accordion-button { padding-left: 0; padding-right: 0; }
+.accordion-flush .accordion-body { padding-left: 0; padding-right: 0; }
+.faq-search { width: min(240px, 100%); }
+
+/* Open answers with native <details> */
+.faq-details details { border-bottom: 1px solid var(--app-border); }
+.faq-details details:last-child { border-bottom: 0; }
+.faq-details summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: var(--app-text);
+  font-weight: 500;
+  font-size: .9375rem;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-details summary::-webkit-details-marker { display: none; }
+.faq-details summary::after { content: "+"; color: var(--app-muted); font-size: 1.25rem; line-height: 1; }
+.faq-details details[open] summary::after { content: "−"; }
+.faq-details p { margin: 0 0 1rem; color: var(--app-text-2); line-height: 1.6; }
+
+/* 404 page ------------------------------------------------------------------- */
+.error-page { display: flex; flex-direction: column; min-height: 100vh; padding: 1.5rem; }
+.error-top { display: flex; justify-content: space-between; align-items: center; }
+.error-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 3rem 0;
+}
+.error-copy { max-width: 480px; }
+.error-copy .error-code { margin-bottom: 1rem; letter-spacing: -.04em; }
+.error-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1rem; }
+.error-foot { color: var(--app-muted); font-size: .8125rem; text-align: center; }
+

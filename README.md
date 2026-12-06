@@ -27,6 +27,8 @@ Multi-page admin panel template. Plain HTML + CSS + Bootstrap 5.3 + vanilla JS. 
 | `users.html` | Roles + team members + invite modal |
 | `settings.html` | General / Notifications / Security tabs |
 | `profile.html` | Profile with activity and edit tabs |
+| `faq.html` | FAQ in three styles: spaced accordion with search, two-column accordion, open answers with a contact box |
+| `pricing-tables.html` | Pricing: plans with a monthly/yearly switch, one-time licenses, compact four-plan row |
 | `basic-tables.html` | Static tables in five styles: default, hover with actions, striped compact, without header, bordered |
 | `data-tables.html` | Three data tables: search, sortable columns, rows per page, filters, selection, actions, CSV download |
 | `form-elements.html` | Every form control: inputs, selects, searchable select, textarea, states, input groups, file, checkbox/radio, switches, drag & drop zone |

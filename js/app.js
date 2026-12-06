@@ -22,6 +22,9 @@
    data-card-number               input: digits grouped in fours
    data-match="#password"         input: must equal the other field (confirm)
    data-dropzone (label for=id)   drag & drop files onto a file input
+   data-filter-items="#list .item" input: live filter of a list (FAQ search)
+   data-billing                   pricing: monthly/yearly radios swap
+                                  data-price-monthly / data-price-yearly
    Modal reuse (Add / Edit with one modal), on the button that opens it:
      data-modal-title="Edit Customer"  data-modal-submit="Save Changes"
      data-modal-toast="Customer updated"
@@ -147,6 +150,35 @@
       const other = confirm && document.querySelector(confirm.dataset.match);
       if (confirm && other) confirm.setCustomValidity(confirm.value === other.value ? '' : 'Passwords must match');
     }
+  });
+
+  // Live filter for a list: <input data-filter-items="#list .item">, optional
+  // <p data-filter-empty="#list .item" hidden> shown when nothing matches
+  document.addEventListener('input', (e) => {
+    const selector = e.target.dataset?.filterItems;
+    if (!selector) return;
+    const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    document.querySelectorAll(selector).forEach((item) => {
+      const text = item.textContent.toLowerCase();
+      item.hidden = !words.every((w) => text.includes(w));
+      if (!item.hidden) shown += 1;
+    });
+    document.querySelectorAll(`[data-filter-empty="${selector}"]`).forEach((el) => { el.hidden = shown > 0; });
+  });
+
+  // Pricing: radios (value="monthly" | "yearly") inside [data-billing] switch the prices
+  document.addEventListener('change', (e) => {
+    const box = e.target.closest('[data-billing]');
+    if (!box || e.target.type !== 'radio') return;
+    const yearly = e.target.value === 'yearly';
+    box.querySelectorAll('[data-price-monthly]').forEach((el) => {
+      el.textContent = yearly ? el.dataset.priceYearly : el.dataset.priceMonthly;
+    });
+    box.querySelectorAll('[data-period]').forEach((el) => { el.textContent = yearly ? '/year' : '/month'; });
+    box.querySelectorAll('[data-billing-note]').forEach((el) => {
+      el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+    });
   });
 
   // File drop zone: <label class="dropzone" data-dropzone for="fileId"> + <input type="file" id="fileId">
